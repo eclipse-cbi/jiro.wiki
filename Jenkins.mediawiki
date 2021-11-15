@@ -1,4 +1,4 @@
-[[File:Jenkins_logo.png|right|100px]]
+[[https://github.com/eclipse-cbi/jiro/blob/userdoc/documentation/img/Jenkins_logo.png|alt=Jenkins logo]]
 
 Jenkins is a continuous integration (CI) server. It is in use on Eclipse servers for Eclipse projects as part of the  [[CBI|Common Build Infrastructure (CBI)]]. This page is about the hosted service at Eclipse.org. For more information on the project itself, or to download Jenkins, please see the [https://jenkins.io Jenkins project] page.
 
