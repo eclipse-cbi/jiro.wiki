@@ -566,7 +566,42 @@ To test if an image is ready to be run with an arbitrarily assigned user ID, you
    $ docker run -it --rm -u $((1000100000 + RANDOM % 100000)):0 image/name:tag
 
 ==== I want to build a custom Docker image (with <code>docker build</code>), but it does not work. What should I do? ==== 
-You cannot currently build images on the cluster (i.e. <code>docker build</code> does not work). We plan to address this shortcoming shortly.
+
+You can use and integrate the eclipse foundation jenkins shared library named: [https://gitlab.eclipse.org/eclipsefdn/it/releng/jenkins-pipeline-service/jenkins-pipeline-library jenkins-pipeline-library].
+This library propose a [https://gitlab.eclipse.org/eclipsefdn/it/releng/jenkins-pipeline-service/jenkins-pipeline-library#containerbuild containerBuild] function for building docker images in the eclipse foundation infrastructure. 
+
+
+<source lang="groovy" style="border:1px solid;padding: 5px; margin: 5px;">
+@Library('releng-pipeline') _
+
+pipeline {
+    agent any
+    environment {
+        HOME = "${env.WORKSPACE}"
+    }
+    stages {
+        stage('build') {
+            agent {
+                kubernetes {
+                    yaml loadOverridableResource(
+                        libraryResource: 'org/eclipsefdn/container/agent.yml'
+                    )
+                }
+            }
+            steps {
+                container('containertools') {
+                    containerBuild(
+                        credentialsId: '<jenkins-credential-id>',
+                        name: 'docker.io/<namespace-name>/<container-name>',
+                        version: 'latest'
+                    )
+                }
+            }
+        }
+    }
+}
+
+</source>
 
 ==== How do I use /opt/tools in a custom container? ====
 
