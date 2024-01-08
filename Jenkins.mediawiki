@@ -129,13 +129,18 @@ The binaries listed below come from [https://developer.ibm.com/javasdk/downloads
 * ibm-latest <code>/opt/tools/java/ibm/latest</code> (= ibm-jdk8-latest)
 * ibm-jdk8-latest <code>/opt/tools/java/ibm/jdk-8/latest</code> = '''8.0.5.27'''
 
+==== IBM Semeru ====
 
-==== IBM ====
+The binaries listed below come from [https://developer.ibm.com/languages/java/semeru-runtimes/downloads].
 
-The binaries listed below come from [https://developer.ibm.com/javasdk/downloads/ IBM SDK, Java Technology Edition].
+* semeru-latest <code>/opt/tools/java/semeru/latest</code> = '''20.0.2+9'''
+* semeru-jdk20-latest <code>/opt/tools/java/semeru/jdk-20/latest</code> = '''20.0.2+9'''
+* semeru-jdk19-latest <code>/opt/tools/java/semeru/jdk-19/latest</code> = '''19.0.2+7'''
+* semeru-jdk18-latest <code>/opt/tools/java/semeru/jdk-18/latest</code> = '''18.0.2+9'''
+* semeru-jdk17-latest <code>/opt/tools/java/semeru/jdk-17/latest</code> = '''17.0.9+9'''
+* semeru-jdk11-latest <code>/opt/tools/java/semeru/jdk-11/latest</code> = '''11.0.21+9'''
+* semeru-jdk8-latest <code>/opt/tools/java/semeru/jdk-8/latest</code> = '''8u392-b08'''
 
-* ibm-latest <code>/opt/tools/java/ibm/latest</code> (= ibm-jdk8-latest)
-* ibm-jdk8-latest <code>/opt/tools/java/ibm/jdk-8/latest</code> = '''8.0.5.27'''
 === Ant ===
 
 * apache-ant-latest (1.10.5, automatically installed from Apache server)
