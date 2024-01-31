@@ -46,7 +46,7 @@ openjdk-latest always points to the latest GA release.
 * openjdk-latest <code>/opt/tools/java/openjdk/latest</code> = '''21+35'''
 * openjdk-ea-latest ('''Early Access''') <code>/opt/tools/java/openjdk/jdk-22/latest</code> = '''22-ea+30'''
 * openjdk-jdk22-latest ('''Early Access''') <code>/opt/tools/java/openjdk/jdk-22/latest</code> = '''22-ea+30'''
-* openjdk-jdk21-latest <code>/opt/tools/java/openjdk/jdk-21/latest</code> = '''21+35'''
+* openjdk-jdk21-latest <code>/opt/tools/java/openjdk/jdk-21/latest</code> = '''21.0.2'''
 * openjdk-jdk20-latest <code>/opt/tools/java/openjdk/jdk-20/latest</code> = '''20.0.2+9'''
 * openjdk-jdk19-latest <code>/opt/tools/java/openjdk/jdk-19/latest</code> = '''19.0.1+10'''
 * openjdk-jdk18-latest <code>/opt/tools/java/openjdk/jdk-18/latest</code> = '''18.0.2+9'''
