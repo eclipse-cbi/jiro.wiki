@@ -1433,6 +1433,17 @@ Finally, you can create a multibranch pipeline job on your project's Jenkins ins
 
 If you don't have a Jenkins instance already, [[CBI#Requesting_a_JIPP_instance|ask for one]]. If you need assistance with the process, [https://bugs.eclipse.org/bugs/enter_bug.cgi?product=Community&component=CI-Jenkins open a ticket].
 
+=== How to accept fork contribution? ===
+
+By default, Jenkins project configurations using the GitLab Branch Source plugin are set up with 'Trusted Members' as the default option.
+
+Definition of 'trusted members': [Recommended] Discover merge requests from forked projects whose authors have Developer/Maintainer/Owner access levels in the origin project.
+
+To accept contributions from contributors with fork project, the project should:
+* Configure the CI project by changing 'Discover merge requests from forks' to 'Members'.
+* The project lead should add the user to the list of collaborators in PMI.
+* The contributor should change the forked project's visibility to public.
+
 == About resource packs and quotas ==
 
 Our cluster-based infrastructure offers us the ability to prevent one of the major drawback of the old infrastructure: resource starvation. On the old infrastructure, one project could eat up all the resources of the machine and starve others, resulting in unpredictable build times, machine instabilities and unfairness. As such, we've defined resource quotas on the clustered infrastructure so that all projects get a fair share of resources.
