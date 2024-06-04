@@ -516,7 +516,7 @@ We understand that this can be inconvenient, especially when debugging a failing
 
 === Default pod template ===
 
-==== How do I override default value like resources from pod template? ====
+==== How to override default values like pod template resources? ====
 
 <source lang="groovy" style="border:1px solid;padding: 5px; margin: 5px;">
 pipeline {
