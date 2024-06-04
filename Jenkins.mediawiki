@@ -513,6 +513,42 @@ Build artifacts can be archived (as before) by using the "archive artifacts" pos
 
 We understand that this can be inconvenient, especially when debugging a failing build. One possible workaround is to use "sleep" in a shell build step (e.g. for 10min) at the end, to be able to access the workspace after the build.
 
+
+=== Default pod template ===
+
+==== How do I override default value like resources from pod template? ====
+
+<source lang="groovy" style="border:1px solid;padding: 5px; margin: 5px;">
+pipeline {
+    agent {
+        kubernetes {
+          inheritFrom 'centos-8'
+          yaml """
+    spec:
+      containers:
+      - name: jnlp
+        resources:
+          limits:
+            memory: "4Gi"
+            cpu: "4000m"
+          requests:
+            memory: "4Gi"
+            cpu: "2000m"
+    """
+        }
+    }
+
+    stages {
+        stage('Main') {
+            steps {
+                sh 'hostname'
+            }
+        }
+    }
+}
+
+</source>
+
 === Custom container ===
 
 ==== How do I run my build in a custom container? ====
