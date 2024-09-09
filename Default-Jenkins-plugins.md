@@ -1,5 +1,3 @@
-# Default Jenkins plugins
-
 The following plugins are installed on all Jenkins instances hosted at the Eclipse Foundation by default:
 
 * ace-editor
