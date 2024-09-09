@@ -1,6 +1,6 @@
-# Tools (and locations on the default JNLP agent container)
+Tools (and locations on the default JNLP agent container)
 
-## Apache Maven
+# Apache Maven
 
 * apache-maven-latest `/opt/tools/apache-maven/latest` = **3.9.5**
 * apache-maven-3.9.6 `/opt/tools/apache-maven/3.9.9`
@@ -23,9 +23,9 @@
 * apache-maven-3.3.9 `/opt/tools/apache-maven/3.3.9`
 * apache-maven-3.2.5 `/opt/tools/apache-maven/3.2.5`
 
-## JDK
+# JDK
 
-### OpenJDK
+## OpenJDK
 
 The binaries listed below come from https://jdk.java.net and are built by Oracle. These are production-ready open-source builds of the Java Development Kit, an implementation of the Java SE Platform under the [GNU General Public License, version 2, with the Classpath Exception](https://openjdk.java.net/legal/gplv2+ce.html). See the differences between these binaries and Oracle's one for version 11 onward on [Oracle's director of product management blog post](https://blogs.oracle.com/java-platform-group/oracle-jdk-releases-for-java-11-and-later).
 
@@ -52,13 +52,13 @@ openjdk-latest always points to the latest GA release.
 * openjdk-jdk10-latest `/opt/tools/java/openjdk/jdk-10/latest` = **10.0.2+13**
 * openjdk-jdk9-latest `/opt/tools/java/openjdk/jdk-9/latest` = **9.0.4+11**
 
-### AdoptOpenJDK
+## AdoptOpenJDK
 
 The binaries listed below come from https://adoptopenjdk.net. These OpenJDK binaries are built from a fully open source set of [build scripts](https://github.com/AdoptOpenJDK/openjdk-build) and infrastructure.
 
 **Please note, AdoptOpenJDK has been replaced by Eclipse Temurin (see below). For JDKs with OpenJ9 JVM, please consider IBM Semeru JDKs.**
 
-#### With HotSpot
+### With HotSpot
 
 * adoptopenjdk-hotspot-latest `/opt/tools/java/adoptopenjdk/hotspot-latest` = **16.0.2+7**
 * adoptopenjdk-hotspot-latest-lts `/opt/tools/java/adoptopenjdk/hotspot-lts-latest` = **11.0.11+9**
@@ -72,7 +72,7 @@ The binaries listed below come from https://adoptopenjdk.net. These OpenJDK bina
 * adoptopenjdk-hotspot-jdk9-latest `/opt/tools/java/adoptopenjdk/hotspot-jdk-9/latest` = **9.0.4+11**
 * adoptopenjdk-hotspot-jdk8-latest `/opt/tools/java/adoptopenjdk/hotspot-jdk-8/latest` = **1.8.0_292-b10**
 
-#### With OpenJ9
+### With OpenJ9
 
 The binaries listed below replace the traditional HotSpot implementation of the Java Virtual Machine implementation with [Eclipse OpenJ9](https://www.eclipse.org/openj9/). Eclipse OpenJ9 is a high performance, scalable, Java virtual machine implementation that is fully compliant with the Java Virtual Machine Specification.
 
@@ -88,7 +88,7 @@ The binaries listed below replace the traditional HotSpot implementation of the 
 * adoptopenjdk-openj9-jdk9-latest `/opt/tools/java/adoptopenjdk/openj9-jdk-9/latest` = **9.0.4+12**
 * adoptopenjdk-openj9-jdk8-latest `/opt/tools/java/adoptopenjdk/openj9-jdk-8/latest` = **1.8.0_292-b10**
 
-### Eclipse Temurin
+## Eclipse Temurin
 
 The binaries listed below come from https://adoptium.net/. These OpenJDK binaries are built from a fully open source set of [build scripts](https://github.com/adoptium) and infrastructure.
 All Temurin binaries use the HotSpot JVM.
@@ -101,7 +101,7 @@ All Temurin binaries use the HotSpot JVM.
 * temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.22+7**
 * temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u402-b06**
 
-### Oracle
+## Oracle
 The binaries listed below come from the [Oracle Technology Network](https://www.oracle.com/technetwork/java/javase/downloads/index.html). Note that Oracle JDK from version 11 onward (and 8u211 onward) is licensed under the terms of the new [Oracle Technology Network (OTN) License Agreement for Oracle Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/javase-license.html) that **is substantially different from the licenses under which previous versions of the JDK were offered**. Oracle JDK 10 and earlier versions (and 8u202 and earlier versions) were released under the [Oracle Binary Code License (BCL) for Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/index.html). 
 
 As such, starting with JDK 11, the Eclipse Foundation **will not** provide any version of the Oracle JDK licensed under the -commercial- OTN terms. Previous versions listed below, will stay available as is. See the **'cosmetic and packaging differences** between Oracle's OpenJDK Builds (GPL+CE) — simply named [OpenJDK](https://github.com/eclipse-cbi/jiro/wiki/_new#openjdk) above — and Oracle JDK (OTN) on [Oracle Director of Product Management's blog post](https://blogs.oracle.com/java-platform-group/oracle-jdk-releases-for-java-11-and-later).
@@ -117,14 +117,14 @@ As such, starting with JDK 11, the Eclipse Foundation **will not** provide any v
 
 If your build requires JDK 1.4, please consider upgrading to at least JDK 5. If that's not possible, you will need to create a custom docker image.
 
-### IBM
+## IBM
 
 The binaries listed below come from [IBM SDK, Java Technology Edition](https://developer.ibm.com/javasdk/downloads/).
 
 * ibm-latest `/opt/tools/java/ibm/latest` (= ibm-jdk8-latest)
 * ibm-jdk8-latest `/opt/tools/java/ibm/jdk-8/latest` = **8.0.5.27**
 
-#### IBM Semeru
+### IBM Semeru
 
 The binaries listed below come from https://developer.ibm.com/languages/java/semeru-runtimes/downloads.
 
@@ -137,6 +137,6 @@ The binaries listed below come from https://developer.ibm.com/languages/java/sem
 * semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.22+7**
 * semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8u402-b06**
 
-## Ant
+# Ant
 
 * apache-ant-latest (1.10.5, automatically installed from Apache server)
