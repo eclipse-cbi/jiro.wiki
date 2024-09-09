@@ -1,5 +1,3 @@
-# Common build errors
-
 ## Why are there no build executors? Why are build executors offline/suspended and/or builds never start?
 
 On our cluster-based infrastructure all build executors/agents/pods (except on dedicated agents) are dynamically spun up. This usually takes a little while. Therefore the build executor status panel might show something like
