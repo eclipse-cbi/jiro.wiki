@@ -17,148 +17,9 @@ Jenkins instances are maintained by the Eclipse Webmasters/Release Engineers.
 
 Please file a [https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new HelpDesk ticket] to request your project's own instance. Please ensure your project lead can +1 the request.
 
-= Jenkins configuration and tools (clustered infra) =
+== Tools (JDK, Maven, Ant) ==
 
-== Tools (and locations on the default JNLP agent container) ==
-
-=== Apache Maven ===
-
-* apache-maven-latest <code>/opt/tools/apache-maven/latest</code> = '''3.9.5'''
-* apache-maven-3.9.6 <code>/opt/tools/apache-maven/3.9.9</code>
-* apache-maven-3.9.6 <code>/opt/tools/apache-maven/3.9.6</code>
-* apache-maven-3.9.5 <code>/opt/tools/apache-maven/3.9.5</code>
-* apache-maven-3.9.3 <code>/opt/tools/apache-maven/3.9.3</code>
-* apache-maven-3.9.2 <code>/opt/tools/apache-maven/3.9.2</code>
-* apache-maven-3.9.1 <code>/opt/tools/apache-maven/3.9.1</code>
-* apache-maven-3.9.0 <code>/opt/tools/apache-maven/3.9.0</code>
-* apache-maven-3.8.6 <code>/opt/tools/apache-maven/3.8.6</code>
-* apache-maven-3.8.5 <code>/opt/tools/apache-maven/3.8.5</code>
-* apache-maven-3.8.4 <code>/opt/tools/apache-maven/3.8.4</code>
-* apache-maven-3.8.3 <code>/opt/tools/apache-maven/3.8.3</code>
-* apache-maven-3.8.3 <code>/opt/tools/apache-maven/3.8.3</code>
-* apache-maven-3.8.2 <code>/opt/tools/apache-maven/3.8.2</code>
-* apache-maven-3.8.1 <code>/opt/tools/apache-maven/3.8.1</code>
-* apache-maven-3.6.3 <code>/opt/tools/apache-maven/3.6.3</code>
-* apache-maven-3.6.0 <code>/opt/tools/apache-maven/3.6.0</code>
-* apache-maven-3.5.4 <code>/opt/tools/apache-maven/3.5.4</code>
-* apache-maven-3.3.9 <code>/opt/tools/apache-maven/3.3.9</code>
-* apache-maven-3.2.5 <code>/opt/tools/apache-maven/3.2.5</code>
-
-=== JDK ===
-
-==== OpenJDK ====
-
-The binaries listed below come from http://jdk.java.net and are built by Oracle. These are production-ready open-source builds of the Java Development Kit, an implementation of the Java SE Platform under the [http://openjdk.java.net/legal/gplv2+ce.html GNU General Public License, version 2, with the Classpath Exception]. See the differences between these binaries and Oracle's one for version 11 onward on [https://blogs.oracle.com/java-platform-group/oracle-jdk-releases-for-java-11-and-later Oracle's director of product management blog post].
-
-Note that Oracle does not provide security updates for long-term support (LTS) releases for these open source binaries. It means that it is not safe to run any production code on any other version but the latest update of the latest JDK version. Archive builds are available at http://jdk.java.net/archive/.
-
-openjdk-latest always points to the latest GA release.
-
-* openjdk-latest <code>/opt/tools/java/openjdk/latest</code> = '''23+37'''
-* openjdk-ea-latest ('''Early Access''') <code>/opt/tools/java/openjdk/jdk-24/latest</code> = '''24-ea+13'''
-* openjdk-jdk24-latest ('''Early Access''') <code>/opt/tools/java/openjdk/jdk-24/latest</code> = '''24-ea+13'''
-* openjdk-jdk23-latest <code>/opt/tools/java/openjdk/jdk-23/latest</code> = '''23+37'''
-* openjdk-jdk22-latest <code>/opt/tools/java/openjdk/jdk-22/latest</code> = '''22+36'''
-* openjdk-jdk21-latest <code>/opt/tools/java/openjdk/jdk-21/latest</code> = '''21.0.2+13'''
-* openjdk-jdk20-latest <code>/opt/tools/java/openjdk/jdk-20/latest</code> = '''20.0.2+9'''
-* openjdk-jdk19-latest <code>/opt/tools/java/openjdk/jdk-19/latest</code> = '''19.0.1+10'''
-* openjdk-jdk18-latest <code>/opt/tools/java/openjdk/jdk-18/latest</code> = '''18.0.2+9'''
-* openjdk-jdk17-latest <code>/opt/tools/java/openjdk/jdk-17/latest</code> = '''17.0.2+8'''
-* openjdk-jdk16-latest <code>/opt/tools/java/openjdk/jdk-16/latest</code> = '''16.0.2'''
-* openjdk-jdk15-latest <code>/opt/tools/java/openjdk/jdk-15/latest</code> = '''15.0.2+7'''
-* openjdk-jdk14-latest <code>/opt/tools/java/openjdk/jdk-14/latest</code> = '''14.0.2+12'''
-* openjdk-jdk13-latest <code>/opt/tools/java/openjdk/jdk-13/latest</code> = '''13.0.2+8'''
-* openjdk-jdk12-latest <code>/opt/tools/java/openjdk/jdk-12/latest</code> = '''12.0.2+10'''
-* openjdk-jdk11-latest <code>/opt/tools/java/openjdk/jdk-11/latest</code> = '''11.0.2+9'''
-* openjdk-jdk10-latest <code>/opt/tools/java/openjdk/jdk-10/latest</code> = '''10.0.2+13'''
-* openjdk-jdk9-latest <code>/opt/tools/java/openjdk/jdk-9/latest</code> = '''9.0.4+11'''
-
-==== AdoptOpenJDK ====
-
-The binaries listed below come from https://adoptopenjdk.net. These OpenJDK binaries are built from a fully open source set of [https://github.com/AdoptOpenJDK/openjdk-build build scripts] and infrastructure.
-
-===== With HotSpot =====
-
-* adoptopenjdk-hotspot-latest <code>/opt/tools/java/adoptopenjdk/hotspot-latest</code> = '''16.0.2+7'''
-* adoptopenjdk-hotspot-latest-lts <code>/opt/tools/java/adoptopenjdk/hotspot-lts-latest</code> = '''11.0.11+9'''
-* adoptopenjdk-hotspot-jdk16-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-16/latest</code> = '''16.0.2+7'''
-* adoptopenjdk-hotspot-jdk15-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-15/latest</code> = '''15.0.2+7'''
-* adoptopenjdk-hotspot-jdk14-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-14/latest</code> = '''14.0.2+12'''
-* adoptopenjdk-hotspot-jdk13-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-13/latest</code> = '''13.0.2+8'''
-* adoptopenjdk-hotspot-jdk12-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-12/latest</code> = '''12.0.2+10'''
-* adoptopenjdk-hotspot-jdk11-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-11/latest</code> = '''11.0.11+9'''
-* adoptopenjdk-hotspot-jdk10-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-10/latest</code> = '''10.0.2+13.1'''
-* adoptopenjdk-hotspot-jdk9-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-9/latest</code> = '''9.0.4+11'''
-* adoptopenjdk-hotspot-jdk8-latest <code>/opt/tools/java/adoptopenjdk/hotspot-jdk-8/latest</code> = '''1.8.0_292-b10'''
-
-===== With OpenJ9 =====
-
-The binaries listed below replace the traditional HotSpot implementation of the Java Virtual Machine implementation with [https://www.eclipse.org/openj9/ Eclipse OpenJ9]. Eclipse OpenJ9 is a high performance, scalable, Java virtual machine implementation that is fully compliant with the Java Virtual Machine Specification.
-
-* adoptopenjdk-openj9-latest <code>/opt/tools/java/adoptopenjdk/openj9-latest</code> = '''16.0.2+7'''
-* adoptopenjdk-openj9-latest-lts <code>/opt/tools/java/adoptopenjdk/openj9-lts-latest</code> = '''11.0.11+9'''
-* adoptopenjdk-openj9-jdk16-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-16/latest</code> = '''16.0.2+7'''
-* adoptopenjdk-openj9-jdk15-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-15/latest</code> = '''15.0.2+7'''
-* adoptopenjdk-openj9-jdk14-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-14/latest</code> = '''14.0.2+12'''
-* adoptopenjdk-openj9-jdk13-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-13/latest</code> = '''13.0.2+8'''
-* adoptopenjdk-openj9-jdk12-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-12/latest</code> = '''12.0.2+10'''
-* adoptopenjdk-openj9-jdk11-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-11/latest</code> = '''11.0.11+9'''
-* adoptopenjdk-openj9-jdk10-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-10/latest</code> = '''10.0.2+13'''
-* adoptopenjdk-openj9-jdk9-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-9/latest</code> = '''9.0.4+12'''
-* adoptopenjdk-openj9-jdk8-latest <code>/opt/tools/java/adoptopenjdk/openj9-jdk-8/latest</code> = '''1.8.0_292-b10'''
-
-==== Eclipse Temurin ====
-
-The binaries listed below come from https://adoptium.net/. These OpenJDK binaries are built from a fully open source set of [https://github.com/adoptium build scripts] and infrastructure.
-All Temurin binaries use the HotSpot JVM.
-
-* temurin-latest <code>/opt/tools/java/temurin/latest</code> = '''22+36'''
-* temurin-jdk22-latest <code>/opt/tools/java/temurin/jdk-22/latest</code> = '''22+36'''
-* temurin-jdk21-latest <code>/opt/tools/java/temurin/jdk-21/latest</code> = '''21.0.2+13'''
-* temurin-jdk20-latest <code>/opt/tools/java/temurin/jdk-20/latest</code> = '''20.0.2+9'''
-* temurin-jdk17-latest <code>/opt/tools/java/temurin/jdk-17/latest</code> = '''17.0.10+7'''
-* temurin-jdk11-latest <code>/opt/tools/java/temurin/jdk-11/latest</code> = '''11.0.22+7'''
-* temurin-jdk8-latest <code>/opt/tools/java/temurin/jdk-8/latest</code> = '''8u402-b06'''
-
-==== Oracle ====
-The binaries listed below come from the [https://www.oracle.com/technetwork/java/javase/downloads/index.html Oracle Technology Network]. Note that Oracle JDK from version 11 onward (and 8u211 onward) is licensed under the terms of the new [https://www.oracle.com/technetwork/java/javase/terms/license/javase-license.html Oracle Technology Network (OTN) License Agreement for Oracle Java SE] that ''is substantially different from the licenses under which previous versions of the JDK were offered''. Oracle JDK 10 and earlier versions (and 8u202 and earlier versions) were released under the [https://www.oracle.com/technetwork/java/javase/terms/license/index.html Oracle Binary Code License (BCL) for Java SE]. 
-
-As such, starting with JDK 11, the Eclipse Foundation ''will not'' provide any version of the Oracle JDK licensed under the -commercial- OTN terms. Previous versions listed below, will stay available as is. See the ''cosmetic and packaging differences'' between Oracle's OpenJDK Builds (GPL+CE) — simply named [[#OpenJDK|OpenJDK]] above — and Oracle JDK (OTN) on [https://blogs.oracle.com/java-platform-group/oracle-jdk-releases-for-java-11-and-later Oracle Director of Product Management's blog post].
-
-* oracle-latest <code>/opt/tools/java/oracle/latest</code> (= oracle-jdk10-latest)
-* oracle-jdk10-latest <code>/opt/tools/java/oracle/jdk-10/latest</code> = '''10.0.2'''
-* oracle-jdk9-latest <code>/opt/tools/java/oracle/jdk-9/latest</code> = '''9.0.4'''
-* oracle-jdk8-latest <code>/opt/tools/java/oracle/jdk-8/latest</code> = '''1.8.0u202'''
-* oracle-jdk7-latest <code>/opt/tools/java/oracle/jdk-7/latest</code> = '''1.7.0u80'''
-* oracle-jdk6-latest <code>/opt/tools/java/oracle/jdk-6/latest</code> = '''1.6.0u45'''
-* oracle-jdk5-latest <code>/opt/tools/java/oracle/jdk-5/latest</code> = '''1.5.0u22'''
-
-
-If your build requires JDK 1.4, please consider upgrading to at least JDK 5. If that's not possible, you will need to create a custom docker image.
-
-==== IBM ====
-
-The binaries listed below come from [https://developer.ibm.com/javasdk/downloads/ IBM SDK, Java Technology Edition].
-
-* ibm-latest <code>/opt/tools/java/ibm/latest</code> (= ibm-jdk8-latest)
-* ibm-jdk8-latest <code>/opt/tools/java/ibm/jdk-8/latest</code> = '''8.0.5.27'''
-
-==== IBM Semeru ====
-
-The binaries listed below come from [https://developer.ibm.com/languages/java/semeru-runtimes/downloads].
-
-* semeru-latest <code>/opt/tools/java/semeru/latest</code> = '''21.0.2+13'''
-* semeru-jdk21-latest <code>/opt/tools/java/semeru/jdk-21/latest</code> = '''21.0.2+13'''
-* semeru-jdk20-latest <code>/opt/tools/java/semeru/jdk-20/latest</code> = '''20.0.2+9'''
-* semeru-jdk19-latest <code>/opt/tools/java/semeru/jdk-19/latest</code> = '''19.0.2+7'''
-* semeru-jdk18-latest <code>/opt/tools/java/semeru/jdk-18/latest</code> = '''18.0.2+9'''
-* semeru-jdk17-latest <code>/opt/tools/java/semeru/jdk-17/latest</code> = '''17.0.10+7'''
-* semeru-jdk11-latest <code>/opt/tools/java/semeru/jdk-11/latest</code> = '''11.0.22+7'''
-* semeru-jdk8-latest <code>/opt/tools/java/semeru/jdk-8/latest</code> = '''8u402-b06'''
-
-=== Ant ===
-
-* apache-ant-latest (1.10.5, automatically installed from Apache server)
+See [https://github.com/eclipse-cbi/jiro/wiki/Tools-(JDK,-Maven,-Ant) Tools-(JDK,-Maven,-Ant)]
 
 == Default plugins - Jiro ==
 
@@ -266,7 +127,7 @@ The binaries listed below come from [https://developer.ibm.com/languages/java/se
 
 === How do I run a Java/Maven build on the cluster-based infra? ===
 
-The most simple way is to create a Jenkinsfile in your git repo and create a multi branch pipeline job in your Jenkins instance. See https://jenkins.io/doc/pipeline/tour/hello-world/ for more information. See below a simple Jenkinsfile. Note that the full list of available tools name can be found in the [https://github.com/eclipse-cbi/jiro/wiki/Jenkins#tools-and-locations-on-the-default-jnlp-agent-container Tools] section of this page.
+The most simple way is to create a Jenkinsfile in your git repo and create a multi branch pipeline job in your Jenkins instance. See https://jenkins.io/doc/pipeline/tour/hello-world/ for more information. See below a simple Jenkinsfile. Note that the full list of available tools name can be found in the [https://github.com/eclipse-cbi/jiro/wiki/Tools-(JDK,-Maven,-Ant) Tools-(JDK,-Maven,-Ant)] section.
 
 <source lang="groovy" style="border:1px solid;padding: 5px; margin: 5px;">
 pipeline {
