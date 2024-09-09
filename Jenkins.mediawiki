@@ -112,12 +112,13 @@ The binaries listed below replace the traditional HotSpot implementation of the 
 The binaries listed below come from https://adoptium.net/. These OpenJDK binaries are built from a fully open source set of [https://github.com/adoptium build scripts] and infrastructure.
 All Temurin binaries use the HotSpot JVM.
 
-* temurin-latest <code>/opt/tools/java/temurin/latest</code> = '''21.0.1+12'''
-* temurin-jdk21-latest <code>/opt/tools/java/temurin/jdk-21/latest</code> = '''21.0.1+12'''
+* temurin-latest <code>/opt/tools/java/temurin/latest</code> = '''22+36'''
+* temurin-jdk22-latest <code>/opt/tools/java/temurin/jdk-22/latest</code> = '''22+36'''
+* temurin-jdk21-latest <code>/opt/tools/java/temurin/jdk-21/latest</code> = '''21.0.2+13'''
 * temurin-jdk20-latest <code>/opt/tools/java/temurin/jdk-20/latest</code> = '''20.0.2+9'''
-* temurin-jdk17-latest <code>/opt/tools/java/temurin/jdk-17/latest</code> = '''17.0.9+9'''
-* temurin-jdk11-latest <code>/opt/tools/java/temurin/jdk-11/latest</code> = '''11.0.21+9'''
-* temurin-jdk8-latest <code>/opt/tools/java/temurin/jdk-8/latest</code> = '''8u392-b08'''
+* temurin-jdk17-latest <code>/opt/tools/java/temurin/jdk-17/latest</code> = '''17.0.10+7'''
+* temurin-jdk11-latest <code>/opt/tools/java/temurin/jdk-11/latest</code> = '''11.0.22+7'''
+* temurin-jdk8-latest <code>/opt/tools/java/temurin/jdk-8/latest</code> = '''8u402-b06'''
 
 ==== Oracle ====
 The binaries listed below come from the [https://www.oracle.com/technetwork/java/javase/downloads/index.html Oracle Technology Network]. Note that Oracle JDK from version 11 onward (and 8u211 onward) is licensed under the terms of the new [https://www.oracle.com/technetwork/java/javase/terms/license/javase-license.html Oracle Technology Network (OTN) License Agreement for Oracle Java SE] that ''is substantially different from the licenses under which previous versions of the JDK were offered''. Oracle JDK 10 and earlier versions (and 8u202 and earlier versions) were released under the [https://www.oracle.com/technetwork/java/javase/terms/license/index.html Oracle Binary Code License (BCL) for Java SE]. 
@@ -146,13 +147,14 @@ The binaries listed below come from [https://developer.ibm.com/javasdk/downloads
 
 The binaries listed below come from [https://developer.ibm.com/languages/java/semeru-runtimes/downloads].
 
-* semeru-latest <code>/opt/tools/java/semeru/latest</code> = '''20.0.2+9'''
+* semeru-latest <code>/opt/tools/java/semeru/latest</code> = '''21.0.2+13'''
+* semeru-jdk21-latest <code>/opt/tools/java/semeru/jdk-21/latest</code> = '''21.0.2+13'''
 * semeru-jdk20-latest <code>/opt/tools/java/semeru/jdk-20/latest</code> = '''20.0.2+9'''
 * semeru-jdk19-latest <code>/opt/tools/java/semeru/jdk-19/latest</code> = '''19.0.2+7'''
 * semeru-jdk18-latest <code>/opt/tools/java/semeru/jdk-18/latest</code> = '''18.0.2+9'''
-* semeru-jdk17-latest <code>/opt/tools/java/semeru/jdk-17/latest</code> = '''17.0.9+9'''
-* semeru-jdk11-latest <code>/opt/tools/java/semeru/jdk-11/latest</code> = '''11.0.21+9'''
-* semeru-jdk8-latest <code>/opt/tools/java/semeru/jdk-8/latest</code> = '''8u392-b08'''
+* semeru-jdk17-latest <code>/opt/tools/java/semeru/jdk-17/latest</code> = '''17.0.10+7'''
+* semeru-jdk11-latest <code>/opt/tools/java/semeru/jdk-11/latest</code> = '''11.0.22+7'''
+* semeru-jdk8-latest <code>/opt/tools/java/semeru/jdk-8/latest</code> = '''8u402-b06'''
 
 === Ant ===
 
