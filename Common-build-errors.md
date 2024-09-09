@@ -162,7 +162,7 @@ Currently, the known_hosts file we provide has the host keys for the following s
 
 If you need any other site to be added, feel free to [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new).
 
-# If I try to run builds on ‘master’ they never start. What is wrong?
+# If I try to run builds on the Jenkins controller (‘master’ node) they never start. What is wrong?
 
 On our build cluster all builds are executed on dynamic or static build agents. The master instance has no executors and therefore can not run any builds itself.
 
@@ -177,7 +177,7 @@ You should keep in mind that when running on a clustered agent, CPU is always re
 # I've updated my custom image and reference but the older one is still being used somehow.
 
 This could be related to [JENKINS-47759](https://issues.jenkins-ci.org/browse/JENKINS-47759) (See [Bug 565044](https://bugs.eclipse.org/bugs/show_bug.cgi?id=565044))
-Instead of a pod label like "my-agent-pod", consider using a label like "my-agent-pod + '-' + env.BUILD_NUMBER".
+Instead of a pod label like `my-agent-pod`, consider using a label like `my-agent-pod + '-' + env.BUILD_NUMBER`.
 
 # Where is my build workspace? I see "Error: No workspace"
 
