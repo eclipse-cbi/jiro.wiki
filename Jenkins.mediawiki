@@ -23,7 +23,18 @@ Please see [[CBI#Requesting_a_JIPP_instance]]
 
 === Apache Maven ===
 
-* apache-maven-latest <code>/opt/tools/apache-maven/latest</code> = '''3.8.2'''
+* apache-maven-latest <code>/opt/tools/apache-maven/latest</code> = '''3.9.5'''
+* apache-maven-3.9.6 <code>/opt/tools/apache-maven/3.9.9</code>
+* apache-maven-3.9.6 <code>/opt/tools/apache-maven/3.9.6</code>
+* apache-maven-3.9.5 <code>/opt/tools/apache-maven/3.9.5</code>
+* apache-maven-3.9.3 <code>/opt/tools/apache-maven/3.9.3</code>
+* apache-maven-3.9.2 <code>/opt/tools/apache-maven/3.9.2</code>
+* apache-maven-3.9.1 <code>/opt/tools/apache-maven/3.9.1</code>
+* apache-maven-3.9.0 <code>/opt/tools/apache-maven/3.9.0</code>
+* apache-maven-3.8.6 <code>/opt/tools/apache-maven/3.8.6</code>
+* apache-maven-3.8.5 <code>/opt/tools/apache-maven/3.8.5</code>
+* apache-maven-3.8.4 <code>/opt/tools/apache-maven/3.8.4</code>
+* apache-maven-3.8.3 <code>/opt/tools/apache-maven/3.8.3</code>
 * apache-maven-3.8.3 <code>/opt/tools/apache-maven/3.8.3</code>
 * apache-maven-3.8.2 <code>/opt/tools/apache-maven/3.8.2</code>
 * apache-maven-3.8.1 <code>/opt/tools/apache-maven/3.8.1</code>
