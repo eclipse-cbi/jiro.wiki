@@ -15,7 +15,7 @@ Jenkins instances are maintained by the Eclipse Webmasters/Release Engineers.
 
 == Requesting a JIPP instance for CBI ==
 
-Please see [https://github.com/eclipse-cbi/cbi/wiki#requesting-a-jipp-instance Requesting a JIPP instance]
+Please file a [https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new HelpDesk ticket] to request your project's own instance. Please ensure your project lead can +1 the request.
 
 = Jenkins configuration and tools (clustered infra) =
 
