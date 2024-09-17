@@ -1079,27 +1079,7 @@ See [https://github.com/eclipse-cbi/jiro/wiki/Resource-packs-and-quotas Resource
 
 == GitHub integration ==
 
-=== GitHub Pull Request Builder Plugin ===
-
-The [https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin GitHub Pull Request Builder Plugin] (GHPRB) allows to build/test pull requests and provide immediate feedback in the pull request on GitHub.
-
-'''To set this up, please open a Bugzilla issue against the CI-Jenkins component (Product: Community) and request this feature.'''
-
-Here are some details about what happens during the setup process:
-* The GHPRB plugin is installed in the JIPP.
-* Webmaster creates a GitHub bot user and adds it to the respective team on GitHub.
-* The credentials of the GitHub bot user are added to the JIPP (with user name and password, because SSH keys are not recommended/supported by the plugin).
-* The GHPRB plugin's main config is set up.
-
-Once the ticket is resolved you should be able to configure and use the GHPRB plugin in your jobs.
-
-Instructions how to set up GHPRB plugin in jobs can be found here:
-https://github.com/jenkinsci/ghprb-plugin/blob/master/README.md
-
-'''Please note: ''' the 'Use github hooks for build triggering' option has to be disabled, since it requires admin permissions for the GitHub bot user, which we don't allow. With this option turned off, Jenkins is polling GitHub instead. Which should work just fine in most cases.
-
-More info can be found in the GitHub readme:
-https://github.com/jenkinsci/ghprb-plugin/blob/master/README.md
+See [https://github.com/eclipse-cbi/jiro/wiki/GitHub-integration GitHub integration]
 
 == GitLab integration ==
 
