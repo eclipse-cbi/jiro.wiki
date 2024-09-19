@@ -1,4 +1,3 @@
-# CI Best Practices
 * **Keep builds and tests FAST!**
 * Create **robust** tests, do not rely on best-case-scenario timeouts
 * Always use job timeouts
