@@ -856,6 +856,29 @@ Yes, we can connect any machine to your Jenkins instance. For Linux and macOS ag
 
 Attaching a dedicated agent is as simple as [https://bugs.eclipse.org/bugs/enter_bug.cgi?product=Community&component=CI-Jenkins opening a ticket].
 
+=== What dedicated agents Eclipse provides? ===
+
+Eclipse Foundation relies mostly on external static agent, provided by the projects. Occasionally, we share resources we have as spare. Currently:
+
+Riscv64 servers based on VisionFive2 SOC boards, with  8 GB RAM, 4 cores, 960GB SSD Nvme storage. At this point we estimate that each machine can host up to 4 containers with oversubscription.
+
+Containers are delivered with latest (at the moment of container creation) ubuntu https://hub.docker.com/r/riscv64/ubuntu/ and with the following tooling:
+
+    Temurin JDK 21 LTS https://adoptium.net/en-GB/temurin/releases/?arch=riscv64&version=21
+    Maven 3.9.9
+    Ant 1.10.5
+
+Additional packages installed:
+    build-essential 
+    libboost-all-dev 
+    libssl-dev 
+    libgtk-3-dev 
+    libglu1-mesa-dev
+    libgtk-3-dev
+
+This will be mostly on a first-come-first-serve basis. If more projects need more compute time on riscv64, we will need to delegate projects to cloud services like Scaleway at some point.
+ 
+
 === How to build my project's website with Jenkins? ===
 
 The preferred static website generator for build Eclipse project websites is [https://gohugo.io Hugo]. You should first put your Hugo sources in a dedicated Git repository, either at GitHub if your source code is already hosted at GitHub or at git.eclipse.org. If you don't have such a repository already, feel free to [https://bugs.eclipse.org/bugs/enter_bug.cgi?product=Community&component=Git open a request], the Eclipse IT team will create one for you. 
