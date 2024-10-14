@@ -17,18 +17,6 @@ Jenkins instances are maintained by the Eclipse Webmasters/Release Engineers.
 
 Please file a [https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new HelpDesk ticket] to request your project's own instance. Please ensure your project lead can +1 the request.
 
-== Tools (JDK, Maven, Ant) ==
-
-See [https://github.com/eclipse-cbi/jiro/wiki/Tools-(JDK,-Maven,-Ant) Tools-(JDK,-Maven,-Ant)]
-
-== Default Jenkins Plugins ==
-
-See [https://github.com/eclipse-cbi/jiro/wiki/Default-Jenkins-plugins Default Jenkins Plugins]
-
-== Common build errors ==
-
-See [https://github.com/eclipse-cbi/jiro/wiki/Common-build-errors Common build errors]
-
 == FAQ ==
 
 ==== How can I run my build in a container with root privileges? ====
@@ -901,18 +889,6 @@ To accept contributions from contributors with fork project, the project should:
 * The contributor should change the forked project's visibility to public.
 
 
-== Dedicated build agents ==
-
-See [https://github.com/eclipse-cbi/jiro/wiki/Dedicated-build-agents Dedicated build agents]
-
-== Resource Packs ==
-
-See [https://github.com/eclipse-cbi/jiro/wiki/Resource-packs-and-quotas Resource packs and quotas]
-
-== GitHub integration ==
-
-See [https://github.com/eclipse-cbi/jiro/wiki/GitHub-integration GitHub integration]
-
 == GitLab integration ==
 
 The Jenkins [https://github.com/jenkinsci/gitlab-plugin GitLab Plugin] and [https://github.com/jenkinsci/gitlab-branch-source-plugin GitLab Branch Source Plugin] will be installed by default on every Jiro instance (yours might need to be redeployed). The GitLab integration should work similar to the integration with GitHub and the respective plugins, yet some naming/functionality might be different or missing.
@@ -976,7 +952,4 @@ Under "Build" click the "Add a build step" button, and select the appropriate ac
 
 See [[CBI/Jenkins_Migration_FAQ]]
 
-= CI Best Practices =
-
-See [https://github.com/eclipse-cbi/jiro/wiki/CI-Best-Practices CI Best Practices]
 
