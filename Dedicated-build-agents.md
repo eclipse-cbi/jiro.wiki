@@ -1,4 +1,4 @@
-# Can I add a dedicated agent to my Jenkins instance?
+## Can I add a dedicated agent to my Jenkins instance?
 
 Yes, we can connect external machines to your Jenkins instance. For Linux and macOS agents, we recommend connecting them via SSH. It means that the machine must be addressable on the internet with an SSH port open. For Windows agents (or other agents where SSH is not possible), agents can be connected via WebSocket. The connection will be at the initiative of the agents (rightfully called inbound agents in this case), meaning that the Jenkins instance will have little control over the connection. The advantage is that the agent machine does not need to be addressable on the internet and can run entirely behind a firewall. See [Jenkins documentation for more information](https://github.com/jenkinsci/remoting/blob/master/docs/inbound-agent.md). Note that we don't support inbound agents over direct TCP connection.
 
@@ -6,7 +6,7 @@ Please note, due to increased security concerns, the requirements for external d
 
 Attaching a dedicated agent can be requested via a [HelpDesk ticket](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new).
 
-# What kind of dedicated agents are provided by the Eclipse Foundation? ===
+## What kind of dedicated agents are provided by the Eclipse Foundation?
 
 The Eclipse Foundation provides some shared resources to projects. At this time we provide:
 
