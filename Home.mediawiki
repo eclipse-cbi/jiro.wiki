@@ -992,7 +992,7 @@ To accept contributions from contributors with fork project, the project should:
 * The contributor should change the forked project's visibility to public.
 
 
-=== Dedicated build agents ===
+== Dedicated build agents ==
 
 See [https://github.com/eclipse-cbi/jiro/wiki/Dedicated-build-agents Dedicated build agents]
 
