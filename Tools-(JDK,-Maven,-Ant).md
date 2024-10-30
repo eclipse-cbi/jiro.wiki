@@ -33,11 +33,11 @@ Note that Oracle does not provide security updates for long-term support (LTS) r
 
 openjdk-latest always points to the latest GA release.
 
-* openjdk-latest `/opt/tools/java/openjdk/latest` = **23+37**
-* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-24/latest` = **24-ea+13**
-* openjdk-jdk24-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-24/latest` = **24-ea+13**
-* openjdk-jdk23-latest `/opt/tools/java/openjdk/jdk-23/latest` = **23+37**
-* openjdk-jdk22-latest `/opt/tools/java/openjdk/jdk-22/latest` = **22+36**
+* openjdk-latest `/opt/tools/java/openjdk/latest` = **23.0.1**
+* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-24/latest` = **24-ea+21**
+* openjdk-jdk24-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-24/latest`> = **24-ea+21**
+* openjdk-jdk23-latest `/opt/tools/java/openjdk/jdk-23/latest` = **23.0.1**
+* openjdk-jdk22-latest `/opt/tools/java/openjdk/jdk-22/latest` = **22.0.2+9**
 * openjdk-jdk21-latest `/opt/tools/java/openjdk/jdk-21/latest` = **21.0.2+13**
 * openjdk-jdk20-latest `/opt/tools/java/openjdk/jdk-20/latest` = **20.0.2+9**
 * openjdk-jdk19-latest `/opt/tools/java/openjdk/jdk-19/latest` = **19.0.1+10**
@@ -94,13 +94,13 @@ The binaries listed below come from https://adoptium.net/. These OpenJDK binarie
 All Temurin binaries use the HotSpot JVM.
 
 * temurin-latest `/opt/tools/java/temurin/latest` = **23.0.1+11**
-* temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest`> = **23.0.1+11**
-* temurin-jdk22-latest `/opt/tools/java/temurin/jdk-22/latest`> = **22.0.2+9**
-* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest`> = **21.0.5+11**
-* temurin-jdk20-latest `/opt/tools/java/temurin/jdk-20/latest`> = **20.0.2+9**
-* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest`> = **17.0.13+11**
-* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest`> = **11.0.25+9**
-* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest`> = **8u432-b06**
+* temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest` = **23.0.1+11**
+* temurin-jdk22-latest `/opt/tools/java/temurin/jdk-22/latest` = **22.0.2+9**
+* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.5+11**
+* temurin-jdk20-latest `/opt/tools/java/temurin/jdk-20/latest` = **20.0.2+9**
+* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.13+11**
+* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.25+9**
+* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u432-b06**
 
 
 ## Oracle
@@ -131,15 +131,15 @@ The binaries listed below come from [IBM SDK, Java Technology Edition](https://d
 The binaries listed below come from https://developer.ibm.com/languages/java/semeru-runtimes/downloads.
 
 * semeru-latest `/opt/tools/java/semeru/latest` = **23+37**
-* semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest`> = **23+37**
-* semeru-jdk22-latest `/opt/tools/java/semeru/jdk-22/latest`> = **22.0.2+9**
-* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest`> = **21.0.4+7**
-* semeru-jdk20-latest `/opt/tools/java/semeru/jdk-20/latest`> = **20.0.2+9**
-* semeru-jdk19-latest `/opt/tools/java/semeru/jdk-19/latest`> = **19.0.2+7**
-* semeru-jdk18-latest `/opt/tools/java/semeru/jdk-18/latest`> = **18.0.2+9**
-* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest`> = **17.0.12+7**
-* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest`> = **11.0.24+8**
-* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest`> = **8u422-b05**
+* semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest` = **23+37**
+* semeru-jdk22-latest `/opt/tools/java/semeru/jdk-22/latest` = **22.0.2+9**
+* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.4+7**
+* semeru-jdk20-latest `/opt/tools/java/semeru/jdk-20/latest` = **20.0.2+9**
+* semeru-jdk19-latest `/opt/tools/java/semeru/jdk-19/latest` = **19.0.2+7**
+* semeru-jdk18-latest `/opt/tools/java/semeru/jdk-18/latest` = **18.0.2+9**
+* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.12+7**
+* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.24+8**
+* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8u422-b05**
 
 
 
