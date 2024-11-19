@@ -751,17 +751,6 @@ To accept contributions from contributors with fork project, the project should:
 * The contributor should change the forked project's visibility to public.
 
 
-== GitLab integration ==
-
-The Jenkins [https://github.com/jenkinsci/gitlab-plugin GitLab Plugin] and [https://github.com/jenkinsci/gitlab-branch-source-plugin GitLab Branch Source Plugin] will be installed by default on every Jiro instance (yours might need to be redeployed). The GitLab integration should work similar to the integration with GitHub and the respective plugins, yet some naming/functionality might be different or missing.
-
-Please let us know if you want to use GitLab with Jenkins and open a Bugzilla issue (Product: Community, Component: CI-Jenkins). We will help you set up the integration on your Jenkins instance.
-
-Here is what we will do:
-* create a GitLab bot user
-* create a GitLab API token
-* set up a webhook that can trigger builds on pushes or merge requests
-
 == Gerrit integration ==
 
 === Gerrit Trigger Plugin ===
