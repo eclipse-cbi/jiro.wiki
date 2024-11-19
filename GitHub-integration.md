@@ -1,4 +1,4 @@
-If this hasn't been set up already, please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues) and request this feature.
+If this hasn't been set up already, please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) and request this feature.
 
 Here are some details about what happens during the setup process:
 
