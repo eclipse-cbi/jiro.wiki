@@ -267,8 +267,8 @@ spec:
   }
 }
 ```
-
-**Important: Do not forget to replace <code><project_shortname></code> in the claimName with your project name (e.g. <code>tools-claim-jiro-cbi</code> for the CBI project).**
+> [!IMPORTANT]
+> Do not forget to replace `<project_shortname>` in the claimName with your project name (e.g. `tools-claim-jiro-cbi` for the CBI project).
 
 ## In a custom container the build can't write to /home/jenkins, what do I need to do?
 
@@ -310,5 +310,5 @@ spec:
   }
 }
 ```
-
-**Note: We are not satisfied with this workaround and are actively looking for a more convenient way to let projects use custom containers without specifying a bunch of volume mounts.**
+> [!NOTE]
+> We are not satisfied with this workaround and are actively looking for a more convenient way to let projects use custom containers without specifying a bunch of volume mounts.
