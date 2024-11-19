@@ -171,3 +171,144 @@ spec:
 ```
 
 See the [Kubernetes Jenkins plugin](https://github.com/jenkinsci/kubernetes-plugin) for more documentation.
+
+
+## How can I run my build in a container with root privileges?
+
+For security reasons, you cannot do that. We run an infrastructure open to the internet, which potentially runs stuff from non-trusted code (e.g., PR) so we need to follow a strict policy to protect the common good.
+
+More specifically, we run containers using an arbitrarily assigned user ID (e.g. 1000100000) in our OpenShift cluster. The group ID is always root (0) though. The [security context constraints](https://docs.openshift.com/container-platform/4.14/authentication/managing-security-context-constraints.html) we use for running projects' containers are "restricted". You cannot change this level from your `podTemplate`.
+
+Unfortunately, most images you can find on DockerHub (including official images) do not support running as an arbitrary user. Actually, most of them expect to run as root, which is definitely a [bad practice](https://medium.com/@mccode/processes-in-containers-should-not-run-as-root-2feae3f0df3b).
+
+OpenShift publishes [guidelines with best practices](https://docs.openshift.com/container-platform/4.14/openshift_images/create-images.html#images-create-guide-openshift_create-images) about how to create Docker images. More specifically, see the section about how to [support running with arbitrary user ID](https://docs.openshift.com/container-platform/4.14/openshift_images/create-images.html#use-uid_create-images).
+
+To test if an image is ready to be run with an arbitrarily assigned user ID, you can try to start it with the following command line:
+
+```
+$ docker run -it --rm -u $((1000100000 + RANDOM % 100000)):0 image/name:tag
+```
+
+## I want to build a custom Docker image (with <code>docker build</code>), but it does not work. What should I do?
+
+You can use and integrate the Eclipse Foundation Jenkins shared library named: [jenkins-pipeline-library](https://gitlab.eclipse.org/eclipsefdn/it/releng/jenkins-pipeline-service/jenkins-pipeline-library).
+
+This library proposes a [containerBuild](https://gitlab.eclipse.org/eclipsefdn/it/releng/jenkins-pipeline-service/jenkins-pipeline-library#containerbuild) function for building docker images in the Eclipse Foundation infrastructure. 
+
+
+``` groovy
+@Library('releng-pipeline') _
+
+pipeline {
+    agent any
+    environment {
+        HOME = "${env.WORKSPACE}"
+    }
+    stages {
+        stage('build') {
+            agent {
+                kubernetes {
+                    yaml loadOverridableResource(
+                        libraryResource: 'org/eclipsefdn/container/agent.yml'
+                    )
+                }
+            }
+            steps {
+                container('containertools') {
+                    containerBuild(
+                        credentialsId: '<jenkins-credential-id>',
+                        name: 'docker.io/<namespace-name>/<container-name>',
+                        version: 'latest'
+                    )
+                }
+            }
+        }
+    }
+}
+```
+
+## How do I use /opt/tools in a custom container?
+
+You need to specify the `tools` persistence volume.
+
+``` groovy
+pipeline {
+  agent {
+    kubernetes {
+      label 'my-agent-pod'
+      yaml """
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: custom-name
+    image: my-custom-image:latest
+    tty: true
+    command:
+    - cat
+    volumeMounts:
+    - name: tools
+      mountPath: /opt/tools
+  volumes:
+  - name: tools
+    persistentVolumeClaim:
+      claimName: tools-claim-jiro-<project_shortname>
+"""
+    }
+  }
+  stages {
+    stage('Run maven') {
+      steps {
+        container('custom-name') {
+          sh '/opt/tools/apache-maven/latest/bin/mvn -version'
+        }
+      }
+    }
+  }
+}
+```
+
+**Important: Do not forget to replace <code><project_shortname></code> in the claimName with your project name (e.g. <code>tools-claim-jiro-cbi</code> for the CBI project).**
+
+## In a custom container the build can't write to /home/jenkins, what do I need to do?
+
+Due to recent changes in the Jenkins Kubernetes plugin, you need to specify an empty dir volume for `/home/jenkins`, if your build uses a directory like `/home/jenkins/.ivy2` or `/home/jenkins/.npm`.
+
+``` groovy
+pipeline {
+  agent {
+    kubernetes {
+      label 'my-agent-pod'
+      yaml """
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: custom-name
+    image: my-custom-image:latest
+    tty: true
+    command:
+    - cat
+    volumeMounts:
+    - mountPath: "/home/jenkins"
+      name: "jenkins-home"
+      readOnly: false
+  volumes:
+  - name: "jenkins-home"
+    emptyDir: {}
+"""
+    }
+  }
+  stages {
+    stage('Run maven') {
+      steps {
+        container('custom-name') {
+          sh 'mkdir -p /home/jenkins/foobar'
+        }
+      }
+    }
+  }
+}
+```
+
+**Note: We are not satisfied with this workaround and are actively looking for a more convenient way to let projects use custom containers without specifying a bunch of volume mounts.**
