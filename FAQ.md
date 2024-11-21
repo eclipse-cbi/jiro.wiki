@@ -663,22 +663,26 @@ Deploying artifacts to OSSRH (OSS Repository Hosting provided by Sonatype) requi
 </tr>
 <tr>
 <td>1. Insert <code>secret-subkeys.asc</code> as secret file in job </td>
-<td>![Insert secret-subkeys.asc as secret file in job](https://github.com/user-attachments/assets/a745926c-28e4-4e4e-bffa-21fe377a831f)</td>
+<td><img alt="Insert secret-subkeys.asc as secret file in job" src="https://github.com/user-attachments/assets/a745926c-28e4-4e4e-bffa-21fe377a831f"/></td>
 </tr>
 <tr>
 <td>2. Import GPG keyring with <code>--batch</code> and trust the keys non-interactively in a shell build step (before the Maven call)<br>
-<pre lang="bash">
+
+``` bash
 gpg --batch --import "${KEYRING}"
 for fpr in $(gpg --list-keys --with-colons  | awk -F: '/fpr:/ {print $10}' | sort -u);
 do
   echo -e "5\ny\n" |  gpg --batch --command-fd 0 --expert --edit-key $fpr trust;
 done
-</pre></td>
-<td>![Import GPG keyring dialog](https://github.com/user-attachments/assets/05aa4cae-bd68-4e49-b3d7-6f58a37ca2dd)</td>
+```
+
+</td>
+<td><img alt="Import GPG keyring dialog" src="https://github.com/user-attachments/assets/05aa4cae-bd68-4e49-b3d7-6f58a37ca2dd"/></td>
 </tr>
 <tr>
 <td>3. If a newer GPG version (> 2.1+) is used, <code>--pinentry-mode loopback</code> needs to be added as GPG argument in the pom.xml.<br>
-<pre>
+
+``` xml
 <plugin>
    <groupId>org.apache.maven.plugins</groupId>
    <artifactId>maven-gpg-plugin</artifactId>
@@ -699,7 +703,9 @@ done
      </execution>
    </executions>
  </plugin>
-</pre></td>
+```
+
+</td>
 <td></td>
 </tr>
 </table>
