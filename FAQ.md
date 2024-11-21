@@ -1,4 +1,4 @@
-## How do I run a Java/Maven build on the cluster-based infra?
+## How do I run a Java/Maven build on the cluster-based infrastructure?
 
 The most simple way is to create a Jenkinsfile in your git repo and create a multi-branch pipeline job in your Jenkins instance. See https://jenkins.io/doc/pipeline/tour/hello-world/ for more information. See below a simple Jenkinsfile. Note that the full list of available tools name can be found in the [Tools (JDK, Maven, Ant)](https://github.com/eclipse-cbi/jiro/wiki/Tools-(JDK,-Maven,-Ant)) section.
 
@@ -42,10 +42,10 @@ pipeline {
 }
 ```
 
-## How do I run UI-tests on the cluster-based infra?
+## How do I run UI-tests on the cluster-based infrastructure?
 
 * In general, you can use a pre-built/custom docker image and Jenkins pipelines, see https://wiki.eclipse.org/Jenkins#How_do_I_run_my_build_in_a_custom_container.3F.
-* If your project requires UI test specific dependencies (e.g. metacity, mutter), you can try to use the `ubuntu-latest` pod template.
+* If your project requires UI test-specific dependencies (e.g. metacity, mutter), you can try to use the `ubuntu-latest` pod template.
   The list of installed applications can be found here (it does not show all dependencies): https://github.com/eclipse-cbi/jiro-agents/blob/master/ubuntu/Dockerfile
 *  If it does not work, use a pre-build/custom docker image.
 
@@ -312,3 +312,544 @@ spec:
 ```
 > [!NOTE]
 > We are not satisfied with this workaround and are actively looking for a more convenient way to let projects use custom containers without specifying a bunch of volume mounts.
+
+## How do I deploy artifacts to download.eclipse.org?
+
+You cannot just `cp` stuff to a folder. You need to do that with `ssh` and `scp` while connecting to `projects-storage.eclipse.org`. Therefore, SSH credentials need to be set up on the project's Jenkins instance. This is already set up by default for all instances on our infrastructure.
+
+This service provides access to the Eclipse Foundation file servers storage:
+
+* `/home/data/httpd/download.eclipse.org`
+* `/home/data/httpd/archive.eclipse.org`
+* `/home/data/httpd/download.polarsys.org`
+* `/home/data/httpd/download.locationtech.org`
+
+Depending on how you run your build, the way you will use them is different. See the different cases below.
+
+### Freestyle job
+
+You need to activate the "SSH Agent" plugin in your job configuration and select the proper credentials `genie.<projectname> (ssh://projects-storage.eclipse.org)`.
+
+[[File:project-storage-ssh-agent.png|800px]]
+
+Then you can use `ssh`, `scp`, `rsync` and `sftp` commands to deploy artifacts to the server, e.g.,
+
+``` bash
+scp -o BatchMode=yes target/my_artifact.jar genie.<projectname>@projects-storage.eclipse.org:/home/data/httpd/download.eclipse.org/<projectname>/
+ssh -o BatchMode=yes genie.<projectname>@projects-storage.eclipse.org ls -al /home/data/httpd/download.eclipse.org/<projectname>/
+rsync -a -e ssh <local_dir> genie.<projectname>@projects-storage.eclipse.org:/home/data/httpd/download.eclipse.org/<projectname>/
+```
+
+### Deployment with Maven
+
+It is possible to deploy build output from within Maven, using Maven Wagon and wagon-ssh-external.
+As the build environment uses an SSH agent, the Maven Wagon plugins must use the external SSH commands so that the agent is used.
+
+If the build outputs are executables or p2 update site and not Maven artifacts then the standard maven deploy needs to be disabled. E.g. with this in the appropriate profile in the parent/pom.xml
+
+``` xml
+<source lang="xml" style="border:1px solid;padding: 5px; margin: 5px;">
+<plugin>
+	<artifactId>maven-deploy-plugin</artifactId>
+	<configuration>
+		<skip>true</skip>
+	</configuration>
+</plugin>
+```
+
+Define some properties for the destination in parent/pom.xml:
+
+``` xml
+<source lang="xml" style="border:1px solid;padding: 5px; margin: 5px;">
+<download-publish-path>/home/data/httpd/download.eclipse.org/[projectname]/snapshots/update-site</download-publish-path>
+<download-remote-publish-path>genie.[projectname]@projects-storage.eclipse.org:/home/data/httpd/download.eclipse.org/[projectname]/snapshots/update-site</download-remote-publish-path>
+```
+
+Define the Wagon transport in parent/pom.xml:
+``` xml
+<source lang="xml" style="border:1px solid;padding: 5px; margin: 5px;">
+<build>
+	<plugins>
+		<plugin>
+                ...
+		</plugin>
+	</plugins>
+	<extensions>
+		<extension>
+			<groupId>org.apache.maven.wagon</groupId>
+			<artifactId>wagon-ssh-external</artifactId>
+			<version>3.0.0</version>
+		</extension>
+	</extensions>
+</build>
+```
+
+Do the actual upload during the deploy phase (be sure to add that to the Maven invocation).
+``` xml
+<source lang="xml" style="border:1px solid;padding: 5px; margin: 5px;">
+<plugin>
+	<groupId>org.codehaus.mojo</groupId>
+	<artifactId>wagon-maven-plugin</artifactId>
+	<version>2.0.0</version>
+	<executions>
+		<execution>
+			<id>prepare-publish</id>
+			<phase>deploy</phase>
+			<goals>
+				<goal>sshexec</goal>
+			</goals>
+			<configuration>
+				<url>scpexe://${download-remote-publish-path}</url>
+				<commands>
+					<command>rm -rf ${download-publish-path}/*</command>
+				</commands>
+			</configuration>
+		</execution>
+		<execution>
+			<id>publish</id>
+			<phase>deploy</phase>
+			<goals>
+				<goal>upload</goal>
+			</goals>
+			<configuration>
+				<fromDir>target/repository</fromDir>
+				<includes>*/**</includes>
+				<url>scpexe://${download-remote-publish-path}</url>
+				<toDir></toDir>
+			</configuration>
+		</execution>
+	</executions>
+</plugin>
+```
+
+This uses the `sshexec` goal to delete old files and upload to copy new files. Note `*/**` for all directories.
+`<toDir></toDir>` appears to be relative to the path given in the URL.
+
+Be careful with paths and properties to ensure you upload to the correct place and do not delete the wrong thing.
+
+Eclipse Memory Analyzer uses the above with Maven Wagon to deploy the snapshot nightly builds.
+
+### Pipeline job without custom pod template
+
+``` groovy
+pipeline {
+  agent any
+
+  stages {
+    stage('stage 1') {
+      ...
+    }
+    stage('Deploy') {
+      steps {
+        sshagent ( ['projects-storage.eclipse.org-bot-ssh']) {
+          sh '''
+            ssh -o BatchMode=yes genie.projectname@projects-storage.eclipse.org rm -rf /home/data/httpd/download.eclipse.org/projectname/snapshots
+            ssh -o BatchMode=yes genie.projectname@projects-storage.eclipse.org mkdir -p /home/data/httpd/download.eclipse.org/projectname/snapshots
+            scp -o BatchMode=yes -r repository/target/repository/* genie.projectname@projects-storage.eclipse.org:/home/data/httpd/download.eclipse.org/projectname/snapshots
+          '''
+        }
+      }
+    }
+  }
+}
+```
+
+### Pipeline job with custom pod template
+
+> [!IMPORTANT]
+> A 'jnlp' container is automatically added, when a custom pod template is used to ensure connectivity between the Jenkins master and the pod. If you want to deploy files to download.eclipse.org, you only need to specify the known-hosts volume for the JNLP container (as seen below) to avoid "host verification failed" errors.
+
+``` groovy
+pipeline {
+  agent {
+    kubernetes {
+      label 'my-pod'
+      yaml '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: maven
+    image: maven:alpine
+    command:
+    - cat
+    tty: true
+  - name: jnlp
+    volumeMounts:
+    - name: volume-known-hosts
+      mountPath: /home/jenkins/.ssh
+  volumes:
+  - name: volume-known-hosts
+    configMap:
+      name: known-hosts
+'''
+    }
+  }
+  stages {
+    stage('Build') {
+      steps {
+        container('maven') {
+            sh 'mvn clean verify'
+        }
+      }
+    }
+    stage('Deploy') {
+      steps {
+        container('jnlp') {
+          sshagent ( ['projects-storage.eclipse.org-bot-ssh']) {
+            sh '''
+              ssh -o BatchMode=yes genie.projectname@projects-storage.eclipse.org rm -rf /home/data/httpd/download.eclipse.org/projectname/snapshots
+              ssh -o BatchMode=yes genie.projectname@projects-storage.eclipse.org mkdir -p /home/data/httpd/download.eclipse.org/projectname/snapshots
+              scp -o BatchMode=yes -r repository/target/repository/* genie.projectname@projects-storage.eclipse.org:/home/data/httpd/download.eclipse.org/projectname/snapshots
+            '''
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## How do I use the local Nexus server as proxy for Maven Central (artifact caching)?
+
+Every JIPP has a Maven settings file set up that specifies our [local Nexus instance](https://repo.eclipse.org) as cache for Maven Central.
+
+> [!IMPORTANT]
+> In [Jiro](https://github.com/eclipse-cbi/jiro) this works out of the box for the default pod templates. No additional configuration is required for Freestyle and Pipeline jobs. For custom containers, see the following section.
+
+### Custom container on Jiro
+You need to add the `settings-xml` volume, as shown below. Please note, the `m2-repo` volume is required as well, otherwise `/home/jenkins/.m2/repository` is not writable.
+
+> [!NOTE]
+> In custom containers the `user.home` environment variable needs to be set to `/home/jenkins` via MAVEN_OPTS, otherwise `settings.xml` and `settings-security.xml` can not be found.
+
+``` groovy
+pipeline {
+  agent {
+    kubernetes {
+      label 'my-agent-pod'
+      yaml """
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: maven
+    image: maven:alpine
+    tty: true
+    command:
+    - cat
+    env:
+    - name: "MAVEN_OPTS"
+      value: "-Duser.home=/home/jenkins"
+    volumeMounts:
+    - name: settings-xml
+      mountPath: /home/jenkins/.m2/settings.xml
+      subPath: settings.xml
+      readOnly: true
+    - name: m2-repo
+      mountPath: /home/jenkins/.m2/repository
+  volumes:
+  - name: settings-xml
+    secret:
+      secretName: m2-secret-dir
+      items:
+      - key: settings.xml
+        path: settings.xml
+  - name: m2-repo
+    emptyDir: {}
+"""
+    }
+  }
+  stages {
+    stage('Run maven') {
+      steps {
+        container('maven') {
+          sh 'mvn -version'
+        }
+      }
+    }
+  }
+}
+```
+
+## How can artifacts be deployed to Nexus OSS (repo.eclipse.org)?
+
+If your project does not have its own repo on Nexus yet, then [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) and specify what project you'd like a Nexus repo for.
+
+If your project does have its own repo on Nexus already, then you can use Maven (or Gradle) to [deploy artifacts to repo.eclipse.org](https://github.com/eclipse-cbi/cbi/wiki/Nexus#deploying-artifacts-to-repoeclipseorg).
+
+> [!NOTE]
+> On our cluster-based infra (Jiro), a separate Maven settings file for deployment to Nexus is not required. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, which does not need to be specified explicitly in your job configuration.
+
+### Custom container on Jiro
+You need to add the `settings-xml` volume, as shown below. Please note, the `m2-repo` volume is required as well, otherwise `/home/jenkins/.m2/repository is not writable`.
+
+> [!NOTE]
+> In custom containers the `user.home` environment variable needs to be set to `/home/jenkins` via MAVEN_OPTS, otherwise `settings.xml` and `settings-security.xml` can not be found.
+
+``` groovy
+pipeline {
+  agent {
+    kubernetes {
+      label 'my-agent-pod'
+      yaml """
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: maven
+    image: maven:alpine
+    tty: true
+    command:
+    - cat
+    env:
+    - name: "MAVEN_OPTS"
+      value: "-Duser.home=/home/jenkins"
+    volumeMounts:
+    - name: settings-xml
+      mountPath: /home/jenkins/.m2/settings.xml
+      subPath: settings.xml
+      readOnly: true
+    - name: settings-security-xml
+      mountPath: /home/jenkins/.m2/settings-security.xml
+      subPath: settings-security.xml
+      readOnly: true
+    - name: m2-repo
+      mountPath: /home/jenkins/.m2/repository
+  volumes:
+  - name: settings-xml
+    secret:
+      secretName: m2-secret-dir
+      items:
+      - key: settings.xml
+        path: settings.xml
+  - name: settings-security-xml
+    secret:
+      secretName: m2-secret-dir
+      items:
+      - key: settings-security.xml
+        path: settings-security.xml
+  - name: m2-repo
+    emptyDir: {}
+"""
+    }
+  }
+  stages {
+    stage('Run maven') {
+      steps {
+        container('maven') {
+          sh 'mvn clean deploy'
+        }
+      }
+    }
+  }
+}
+```
+
+## How can artifacts be deployed to OSSRH / Maven Central?
+
+Deploying artifacts to OSSRH (OSS Repository Hosting provided by Sonatype) requires an account at OSSRH. It is also required to sign all artifacts with GPG. The Eclipse IT team will set this up for the project.<br/><br/>
+**Please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) for this first.**
+
+> [!NOTE]
+>On our cluster-based infra (Jiro), a separate Maven settings file for deployment to OSSRH is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see https://wiki.eclipse.org/Jenkins#Custom_container_on_Jiro_3**
+
+### Required steps for a freestyle job
+
+<table>
+<tr>
+<th>Steps</th>
+<th>Screenshots</th>
+</tr>
+<tr>
+<td>1. Insert <code>secret-subkeys.asc</code> as secret file in job </td>
+<td>![Insert secret-subkeys.asc as secret file in job](https://github.com/user-attachments/assets/a745926c-28e4-4e4e-bffa-21fe377a831f)</td>
+</tr>
+<tr>
+<td>2. Import GPG keyring with <code>--batch</code> and trust the keys non-interactively in a shell build step (before the Maven call)<br>
+<pre lang="bash">
+gpg --batch --import "${KEYRING}"
+for fpr in $(gpg --list-keys --with-colons  | awk -F: '/fpr:/ {print $10}' | sort -u);
+do
+  echo -e "5\ny\n" |  gpg --batch --command-fd 0 --expert --edit-key $fpr trust;
+done
+</pre></td>
+<td>![Import GPG keyring dialog](https://github.com/user-attachments/assets/05aa4cae-bd68-4e49-b3d7-6f58a37ca2dd)</td>
+</tr>
+<tr>
+<td>3. If a newer GPG version (> 2.1+) is used, <code>--pinentry-mode loopback</code> needs to be added as GPG argument in the pom.xml.<br>
+<pre>
+<plugin>
+   <groupId>org.apache.maven.plugins</groupId>
+   <artifactId>maven-gpg-plugin</artifactId>
+   <version>1.6</version>
+   <executions>
+     <execution>
+       <id>sign-artifacts</id>
+         <phase>verify</phase>
+         <goals>
+           <goal>sign</goal>
+         </goals>
+         <configuration>
+           <gpgArguments>
+             <arg>--pinentry-mode</arg>
+             <arg>loopback</arg>
+           </gpgArguments>
+         </configuration>
+     </execution>
+   </executions>
+ </plugin>
+</pre></td>
+<td></td>
+</tr>
+</table>
+
+### Required steps for a pipeline job
+This is a simple pipeline job, that allows to test the GPG signing.
+
+``` groovy
+pipeline {
+    agent any
+    tools {
+        maven 'apache-maven-latest'
+        jdk 'adoptopenjdk-hotspot-jdk8-latest'
+    }
+    stages {
+        stage('Build') {
+            steps {
+                sh "mvn -B -U archetype:generate -DgroupId=com.mycompany.app -DartifactId=my-app -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false"
+                sh '''cat >my-app/pom.xml <<EOL
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.mycompany.app</groupId>
+  <artifactId>my-app</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0-SNAPSHOT</version>
+  <name>my-app</name>
+  <url>http://maven.apache.org</url>
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-gpg-plugin</artifactId>
+        <version>1.6</version>
+        <executions>
+          <execution>
+            <id>sign-artifacts</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>sign</goal>
+            </goals>
+            <configuration>
+              <gpgArguments>
+                <arg>--pinentry-mode</arg>
+                <arg>loopback</arg>
+              </gpgArguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+EOL'''
+                withCredentials([file(credentialsId: 'secret-subkeys.asc', variable: 'KEYRING')]) {
+                    sh 'gpg --batch --import "${KEYRING}"'
+                    sh 'for fpr in $(gpg --list-keys --with-colons  | awk -F: \'/fpr:/ {print $10}\' | sort -u); do echo -e "5\ny\n" |  gpg --batch --command-fd 0 --expert --edit-key ${fpr} trust; done'
+                }
+                sh "mvn -B -f my-app/pom.xml clean verify"
+                sh 'gpg --verify my-app/target/my-app-1.0-SNAPSHOT.jar.asc'
+            }
+        }
+    }
+}
+```
+### Custom container on Jiro
+When you are using a custom container on Jiro, you will need to add the `settings-xml` and `settings-security-xml` volumes, as shown below.
+
+**Please note:**
+* the m2-repo volume is required as well, otherwise` /home/jenkins/.m2/repository` is not writable
+* the `toolchains-xml` volume is optional, but added for completeness
+* you also might need to add additional volumes like `volume-known`-hosts (as described here: https://wiki.eclipse.org/Jenkins#How_do_I_deploy_artifacts_to_download.eclipse.org.3F)
+
+``` groovy
+pipeline {
+  agent {
+    kubernetes {
+      label 'my-agent-pod'
+      yaml """
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+  - name: maven
+    image: maven:alpine
+    tty: true
+    command:
+    - cat
+    volumeMounts:
+    - name: settings-xml
+      mountPath: /home/jenkins/.m2/settings.xml
+      subPath: settings.xml
+      readOnly: true
+    - name: toolchains-xml
+      mountPath: /home/jenkins/.m2/toolchains.xml
+      subPath: toolchains.xml
+      readOnly: true
+    - name: settings-security-xml
+      mountPath: /home/jenkins/.m2/settings-security.xml
+      subPath: settings-security.xml
+      readOnly: true
+    - name: m2-repo
+      mountPath: /home/jenkins/.m2/repository
+  volumes:
+  - name: settings-xml
+    secret:
+      secretName: m2-secret-dir
+      items:
+      - key: settings.xml
+        path: settings.xml
+  - name: toolchains-xml
+    configMap:
+      name: m2-dir
+      items:
+      - key: toolchains.xml
+        path: toolchains.xml
+  - name: settings-security-xml
+    secret:
+      secretName: m2-secret-dir
+      items:
+      - key: settings-security.xml
+        path: settings-security.xml
+  - name: m2-repo
+    emptyDir: {}
+"""
+    }
+  }
+  stages {
+    stage('Run maven') {
+      steps {
+        container('maven') {
+          sh 'mvn -version'
+        }
+      }
+    }
+  }
+}
+```
+### Common issues with GPG
+
+| Error message | Solution |
+|---------------|----------|
+| `gpg: signing failed: Not a tty` | GPG version > 2.1 is used and `--pinentry-mode loopback` needs to be **added** to the maven-gpg-plugin config in the pom.xml (see above). |
+| `gpg: invalid option "--pinentry-mode"` | GPG version < 2.1 is used and `--pinentry-mode loopback` needs to be **removed** from the maven-gpg-plugin config in the pom.xml |
+| `gpg: no default secret key: No secret key` or <br/> `gpg: signing failed: No secret key` | GPG keyring needs to be imported (see above) |
