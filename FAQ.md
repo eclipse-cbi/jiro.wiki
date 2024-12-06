@@ -145,7 +145,7 @@ spec:
     - cat
     tty: true
   - name: hugo
-    image: eclipsecbi/hugo:0.81.0
+    image: eclipsecbi/hugo:0.110.0
     command:
     - cat
     tty: true
@@ -859,3 +859,204 @@ spec:
 | `gpg: signing failed: Not a tty` | GPG version > 2.1 is used and `--pinentry-mode loopback` needs to be **added** to the maven-gpg-plugin config in the pom.xml (see above). |
 | `gpg: invalid option "--pinentry-mode"` | GPG version < 2.1 is used and `--pinentry-mode loopback` needs to be **removed** from the maven-gpg-plugin config in the pom.xml |
 | `gpg: no default secret key: No secret key` or <br/> `gpg: signing failed: No secret key` | GPG keyring needs to be imported (see above) |
+
+
+## How can SonarCloud be integrated into a Jiro JIPP?
+
+Integrating [SonarCloud](https://sonarcloud.io/) into a project's CI builds is quite easy. Please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) for this and the releng/webmaster team will help you set this up.
+
+We're setting this up with the webmaster's SonarCloud.io account, so there is no need to provide a SonarCloud token.
+To avoid leaking the token in the console log, we store it as secret text (Jenkins credentials).
+
+We will configure the SonarQube Jenkins plugin to use SonarCloud to achieve a slightly better integration with Jenkins. For example, a link to SonarCloud will show up in the left menu of a job page.
+
+### Freestyle job
+For a freestyle job configuration, two things need to be done:
+
+1. Under "Build environment" enable "Use secret text(s) or file(s)", add "Secret text", name the variable "SONARCLOUD_TOKEN" and select the right credential (e.g. "Sonarcloud token").
+2. Either a shell build step or a Maven build step can be used to run the sonar goal with the right parameters:
+  ``` bash
+  mvn clean verify sonar:sonar -Dsonar.projectKey=<project-name> -Dsonar.organization=<organization> -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONARCLOUD_TOKEN}
+  ```
+
+### Pipeline job
+For a pipeline job, the following needs to be added:
+``` groovy
+withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONARCLOUD_TOKEN')]) {
+    withSonarQubeEnv('SonarCloud.io') {
+        mvn clean verify sonar:sonar -Dsonar.projectKey=<project-name> -Dsonar.organization=<organization> -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONARCLOUD_TOKEN}
+    }
+}
+```
+
+**Please note: \<project-name\> and \<organization\> should be replaced with the corresponding project name and organization.**
+
+## Can projects get admin access on their Jiro JIPP?
+
+In general, we want to avoid handing out admin rights. In the spirit of "configuration as code", project members can submit pull requests to our [Jiro GitHub repo](https://github.com/eclipse-cbi/jiro) and change the configuration of their CI instance. E.g. adding plugins, etc. This allows better tracking of configuration changes and rollback in case of issues.
+
+We understand that some projects heavily rely on their admin permissions. We will make sure to find an amicable solution in those cases.
+
+## How can a new plugin be added to a Jiro JIPP?
+
+The preferred way is to open a pull request in the [Jiro GitHub repo](https://github.com/eclipse-cbi/jiro). For example, to add a new plugin to the CBI instance, one would need to edit https://github.com/eclipse-cbi/jiro/blob/master/instances/technology.cbi/config.jsonnet and add the ID of the plugin to the `plugins+` section. If the jenkins+/plugins+ section does not exist yet, it needs to be added as well.
+
+Example:
+``` javascript
+{
+  project+: {
+    fullName: "technology.cbi",
+    displayName: "Eclipse CBI",
+  },
+  jenkins+: {
+    plugins+: [
+      "jacoco",
+    ],
+  }
+}
+```
+
+Before adding a plugin, please verify that it's not already listed in https://github.com/eclipse-cbi/jiro/wiki/Default-Jenkins-plugins.
+
+The ID of a Jenkins plugin can be found here: https://plugins.jenkins.io/
+
+If this sounds too complicated, you can also [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new).
+
+## How to build my project's website with Jenkins?
+
+The preferred static website generator for building Eclipse project websites is [Hugo](https://gohugo.io). You should first put your Hugo sources in a dedicated Git repository, either at GitHub or https://gitlab.eclipse.org. If you don't have such a repository already, feel free to [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) and the Eclipse IT team will create one for you. 
+
+Once your Hugo sources are in the proper repository, create a file named `Jenkinsfile` at the root of the repository with the following content (**don't forget to specify the proper value for `PROJECT_NAME` and `PROJECT_BOT_NAME` environment variable**):
+
+``` groovy
+pipeline {
+ 
+  agent {
+    kubernetes {
+      label 'hugo-agent'
+      yaml """
+apiVersion: v1
+metadata:
+  labels:
+    run: hugo
+  name: hugo-pod
+spec:
+  containers:
+    - name: jnlp
+      volumeMounts:
+      - mountPath: /home/jenkins/.ssh
+        name: volume-known-hosts
+      env:
+      - name: "HOME"
+        value: "/home/jenkins"
+    - name: hugo
+      image: eclipsecbi/hugo:0.110.0
+      command:
+      - cat
+      tty: true
+  volumes:
+  - configMap:
+      name: known-hosts
+    name: volume-known-hosts
+"""
+    }
+  }
+ 
+  environment {
+    PROJECT_NAME = "<project_name>" // must be all lowercase.
+    PROJECT_BOT_NAME = "<Project_name> Bot" // Capitalize the name
+  }
+ 
+  triggers { pollSCM('H/10 * * * *') 
+
+ }
+
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '5'))
+    checkoutToSubdirectory('hugo')
+  }
+ 
+  stages {
+    stage('Checkout www repo') {
+      steps {
+        dir('www') {
+            sshagent(['git.eclipse.org-bot-ssh']) {
+                sh '''
+                    git clone ssh://genie.${PROJECT_NAME}@git.eclipse.org:29418/www.eclipse.org/${PROJECT_NAME}.git .
+                    git checkout ${BRANCH_NAME}
+                '''
+            }
+        }
+      }
+    }
+    stage('Build website (master) with Hugo') {
+      when {
+        branch 'master'
+      }
+      steps {
+        container('hugo') {
+            dir('hugo') {
+                sh 'hugo -b https://www.eclipse.org/${PROJECT_NAME}/'
+            }
+        }
+      }
+    }
+    stage('Build website (staging) with Hugo') {
+      when {
+        branch 'staging'
+      }
+      steps {
+        container('hugo') {
+            dir('hugo') {
+                sh 'hugo -b https://staging.eclipse.org/${PROJECT_NAME}/'
+            }
+        }
+      }
+    }
+    stage('Push to $env.BRANCH_NAME branch') {
+      when {
+        anyOf {
+          branch "master"
+          branch "staging"
+        }
+      }
+      steps {
+        sh 'rm -rf www/* && cp -Rvf hugo/public/* www/'
+        dir('www') {
+            sshagent(['git.eclipse.org-bot-ssh']) {
+                sh '''
+                git add -A
+                if ! git diff --cached --exit-code; then
+                  echo "Changes have been detected, publishing to repo 'www.eclipse.org/${PROJECT_NAME}'"
+                  git config user.email "${PROJECT_NAME}-bot@eclipse.org"
+                  git config user.name "${PROJECT_BOT_NAME}"
+                  git commit -m "Website build ${JOB_NAME}-${BUILD_NUMBER}"
+                  git log --graph --abbrev-commit --date=relative -n 5
+                  git push origin HEAD:${BRANCH_NAME}
+                else
+                  echo "No changes have been detected since last build, nothing to publish"
+                fi
+                '''
+            }
+        }
+      }
+    }
+  }
+}
+```
+
+
+Finally, you can create a multibranch pipeline job on your project's Jenkins instance. It will automatically be triggered on every new push to your Hugo source repository, build the website and push it to the target website repository. As mentioned above, the Eclipse Foundation website's infrastructure will eventually pull the content of the latter and your website will be published and available on https://www.eclipse.dev/\<project_name\>.
+
+If you don't have a Jenkins instance already, [[[CBI#Requesting_a_JIPP_instance|ask for one]]](https://github.com/eclipse-cbi/jiro/wiki#requesting-a-jipp-instance-for-cbi). If you need assistance with the process, please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new).
+
+## How to accept fork contributions?
+
+By default, Jenkins project configurations using the GitLab Branch Source plugin are set up with 'Trusted Members' as the default option.
+
+Definition of 'trusted members': [Recommended] Discover merge requests from forked projects whose authors have Developer/Maintainer/Owner access levels in the origin project.
+
+To accept contributions from contributors with fork project, the project should:
+* Configure the CI project by changing 'Discover merge requests from forks' to 'Members'.
+* The project lead should add the user to the list of collaborators in PMI.
+* The contributor should change the forked project's visibility to public.
