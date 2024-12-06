@@ -1,8 +1,11 @@
 * **Keep builds and tests FAST!**
+  * 10 minutes are fast, 3 hours are not
 * Create **robust** tests, do not rely on best-case-scenario timeouts
-* Always use job timeouts
+* Always use reasonable job timeouts
 * Disable concurrent builds
-* Always use "poll scm" option, don't do plain periodical builds (nightly builds)
+* Use webhook triggers
+  * If that's not possible, use the "poll scm" option
+  * Don't do plain periodical builds (nightly builds)
 * Keep your build history at a reasonable length, do not keep more than 5 builds with artifacts
 * Clean out your old/deprecated build jobs regularly
 
@@ -11,7 +14,7 @@ See also [[CI_best_practices]]
 # Jenkins Pipeline Best Practices
 
 * Use Jenkinsfiles (commit pipeline definitions to SCM)
-* Use declarative pipelines, use scripted syntax only as last resort
+* Use declarative pipelines, use scripted syntax only as a last resort
 * For complex pipelines, consider shared libraries
 
 See also https://www.cloudbees.com/blog/top-10-best-practices-jenkins-pipeline-plugin
