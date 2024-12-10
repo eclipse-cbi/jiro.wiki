@@ -1,3 +1,5 @@
+# Best practices
+
 * **Keep builds and tests FAST!**
   * 10 minutes are fast, 3 hours are not
 * Create **robust** tests, do not rely on best-case-scenario timeouts
