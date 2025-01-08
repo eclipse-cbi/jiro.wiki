@@ -123,7 +123,12 @@ pipeline {
 
 You need to use a [Jenkins pipeline](https://www.jenkins.io/doc/tutorials/#pipeline) to do so. Then you can specify a Kubernetes pod template. See an example below.
 
-You can either use already existing "official" docker images, for example the `maven:<version>-alpine` images or create your own custom docker image.
+You can either use already existing "official" docker images, for example the `maven:<version>-alpine` images, or create your own custom docker image.
+
+> [!IMPORTANT]
+> Docker images need to be hosted on supported registries. We currently support: docker.io, quay.io and gcr.io
+
+**Example:**
 
 ``` groovy
 pipeline {
@@ -322,8 +327,6 @@ This service provides access to the Eclipse Foundation file servers storage:
 
 * `/home/data/httpd/download.eclipse.org`
 * `/home/data/httpd/archive.eclipse.org`
-* `/home/data/httpd/download.polarsys.org`
-* `/home/data/httpd/download.locationtech.org`
 
 Depending on how you run your build, the way you will use them is different. See the different cases below.
 
@@ -331,7 +334,7 @@ Depending on how you run your build, the way you will use them is different. See
 
 You need to activate the "SSH Agent" plugin in your job configuration and select the proper credentials `genie.<projectname> (ssh://projects-storage.eclipse.org)`.
 
-[[File:project-storage-ssh-agent.png|800px]]
+![image](https://github.com/user-attachments/assets/402737bb-989c-489f-b411-01e8b6354bcf)
 
 Then you can use `ssh`, `scp`, `rsync` and `sftp` commands to deploy artifacts to the server, e.g.,
 
@@ -385,7 +388,7 @@ Define the Wagon transport in parent/pom.xml:
 </build>
 ```
 
-Do the actual upload during the deploy phase (be sure to add that to the Maven invocation).
+Do the actual upload during the deployment phase (be sure to add that to the Maven invocation).
 ``` xml
 <source lang="xml" style="border:1px solid;padding: 5px; margin: 5px;">
 <plugin>
@@ -424,11 +427,16 @@ Do the actual upload during the deploy phase (be sure to add that to the Maven i
 ```
 
 This uses the `sshexec` goal to delete old files and upload to copy new files. Note `*/**` for all directories.
-`<toDir></toDir>` appears to be relative to the path given in the URL.
+
+> [!NOTE]
+> `<toDir></toDir>` is relative to the path given in `<url>`. It does NOT affect the working dir for `<commands>`.
 
 Be careful with paths and properties to ensure you upload to the correct place and do not delete the wrong thing.
 
 Eclipse Memory Analyzer uses the above with Maven Wagon to deploy the snapshot nightly builds.
+
+> [!NOTE]
+> According to https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/3452#note_1185902 version org.apache.maven.wagon:wagon-ssh-external:3.3.4 is broken, version 3.5.3 works.
 
 ### Pipeline job without custom pod template
 
@@ -861,6 +869,36 @@ spec:
 | `gpg: invalid option "--pinentry-mode"` | GPG version < 2.1 is used and `--pinentry-mode loopback` needs to be **removed** from the maven-gpg-plugin config in the pom.xml |
 | `gpg: no default secret key: No secret key` or <br/> `gpg: signing failed: No secret key` | GPG keyring needs to be imported (see above) |
 
+### Signing with Gradle
+
+To sign artifacts with Gradle, the following needs to be done:
+
+1. Import the GPG Keyring as described above
+2. Add the GPG Passphrase to the build with a secret binding (type: secret text, variable: PASSPHRASE). Please [file a ticket](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues) to get the passphrase added to the Jenkins instance.
+3. Use `GnupgSignatory` by calling `useGpgCmd()` in the signing task
+   ``` gradle 
+   signing {
+       useGpgCmd()
+       sign <something>
+   }
+   ```
+
+4. Use pinentry-mode loopback and no-tty config properties by appending it to `~/.gnupg/gpg.conf`
+5. Call Gradle with the following parameters:
+    - `-Psigning.gnupg.keyId=<key_id>`
+    - `-Psigning.gnupg.passphrase=${PASSPHRASE}`
+    - `-Psigning.gnupg.executable=gpg`
+
+See also: https://docs.gradle.org/current/userguide/signing_plugin.html#sec:using_gpg_agent 
+
+## How can artifacts be released from OSSRH to Maven Central?
+
+There are two ways of "releasing" from OSSRH to Maven Central.
+
+* a) you can create an OSSRH account (https://issues.sonatype.org/secure/Signup!default.jspa) and ask for permissions for your user on the JIRA issue that was created when your project requested access to OSSRH. With the given permissions you can access the Nexus UI at oss.sonatype.org and release via the UI.
+* b) you can release "headless" (e.g. with a build job) via the nexus-staging-maven-plugin (see https://github.com/sonatype/nexus-maven-plugins/tree/main/staging/maven-plugin#release, see also the rc-* CLI commands)
+
+See also: https://central.sonatype.org/publish/release/#locate-and-examine-your-staging-repository 
 
 ## How can SonarCloud be integrated into a Jiro JIPP?
 
