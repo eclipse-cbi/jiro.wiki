@@ -51,7 +51,8 @@ pipeline {
 
 For **freestyle jobs**, the label can be specified in the job configuration under "Restrict where this project can be run":
 
-![image](https://github.com/user-attachments/assets/42eed8d5-397e-4d20-9f55-4914429a6d9b)
+![image](https://github.com/user-attachments/assets/7579946d-a380-4e06-9bd3-094e5731303c)
+
 
 
 Example for **pipeline jobs**:
