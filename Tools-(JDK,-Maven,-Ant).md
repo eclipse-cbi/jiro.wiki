@@ -93,14 +93,14 @@ The binaries listed below replace the traditional HotSpot implementation of the 
 The binaries listed below come from https://adoptium.net/. These OpenJDK binaries are built from a fully open-source set of [build scripts](https://github.com/adoptium) and infrastructure.
 All Temurin binaries use the HotSpot JVM.
 
-* temurin-latest `/opt/tools/java/temurin/latest` = **23.0.1+11**
-* temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest` = **23.0.1+11**
+* temurin-latest `/opt/tools/java/temurin/latest` = **23.0.2+7**
+* temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest` = **23.0.2+7**
 * temurin-jdk22-latest `/opt/tools/java/temurin/jdk-22/latest` = **22.0.2+9**
-* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.5+11**
+* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.6+7**
 * temurin-jdk20-latest `/opt/tools/java/temurin/jdk-20/latest` = **20.0.2+9**
-* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.13+11**
-* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.25+9**
-* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u432-b06**
+* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.14+7**
+* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.26+4**
+* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u442-b06**
 
 
 ## Oracle
