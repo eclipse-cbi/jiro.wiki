@@ -130,16 +130,17 @@ The binaries listed below come from [IBM SDK, Java Technology Edition](https://d
 
 The binaries listed below come from https://developer.ibm.com/languages/java/semeru-runtimes/downloads.
 
-* semeru-latest `/opt/tools/java/semeru/latest` = **23+37**
-* semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest` = **23+37**
+* semeru-latest `/opt/tools/java/semeru/latest` = **23.0.1+11**
+* semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest` = **23.0.1+11**
 * semeru-jdk22-latest `/opt/tools/java/semeru/jdk-22/latest` = **22.0.2+9**
-* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.4+7**
+* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.5+11**
 * semeru-jdk20-latest `/opt/tools/java/semeru/jdk-20/latest` = **20.0.2+9**
 * semeru-jdk19-latest `/opt/tools/java/semeru/jdk-19/latest` = **19.0.2+7**
 * semeru-jdk18-latest `/opt/tools/java/semeru/jdk-18/latest` = **18.0.2+9**
-* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.12+7**
-* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.24+8**
-* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8u422-b05**
+* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.13+11**
+* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.25+9**
+* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8u432-b06**
+
 
 
 
