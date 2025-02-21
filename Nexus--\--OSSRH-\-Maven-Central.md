@@ -140,7 +140,7 @@ Deploying artifacts to OSSRH (OSS Repository Hosting provided by Sonatype) requi
 **Please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) for this first.**
 
 > [!NOTE]
->On our cluster-based infra (Jiro), a separate Maven settings file for deployment to OSSRH is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see https://wiki.eclipse.org/Jenkins#Custom_container_on_Jiro_3**
+>On our cluster-based infra (Jiro), a separate Maven settings file for deployment to OSSRH is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see [Custom container on Jiro](https://github.com/eclipse-cbi/jiro/wiki/Nexus--%5C--OSSRH-%5C-Maven-Central/_edit#custom-container-on-jiro-2)
 
 ### Required steps for a freestyle job
 
@@ -206,7 +206,7 @@ pipeline {
     agent any
     tools {
         maven 'apache-maven-latest'
-        jdk 'adoptopenjdk-hotspot-jdk8-latest'
+        jdk 'openjdk-jdk17-latest'
     }
     stages {
         stage('Build') {
@@ -273,7 +273,7 @@ When you are using a custom container on Jiro, you will need to add the `setting
 **Please note:**
 * the m2-repo volume is required as well, otherwise` /home/jenkins/.m2/repository` is not writable
 * the `toolchains-xml` volume is optional, but added for completeness
-* you also might need to add additional volumes like `volume-known`-hosts (as described here: https://wiki.eclipse.org/Jenkins#How_do_I_deploy_artifacts_to_download.eclipse.org.3F)
+* you also might need to add additional volumes like `volume-known-hosts` (as described here: [Pipeline job with custom pod template](https://github.com/eclipse-cbi/jiro/wiki/FAQ#pipeline-job-with-custom-pod-template))
 
 ``` groovy
 pipeline {
