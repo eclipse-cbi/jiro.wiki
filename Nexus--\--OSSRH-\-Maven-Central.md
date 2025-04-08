@@ -372,9 +372,10 @@ See also: https://docs.gradle.org/current/userguide/signing_plugin.html#sec:usin
 
 ## How can artifacts be released from OSSRH to Maven Central?
 
-There are two ways of "releasing" from OSSRH to Maven Central.
+There are different ways of "releasing" from OSSRH to Maven Central.
 
 * a) you can create an OSSRH account (https://issues.sonatype.org/secure/Signup!default.jspa) and ask for permissions for your user on the JIRA issue that was created when your project requested access to OSSRH. With the given permissions you can access the Nexus UI at oss.sonatype.org and release via the UI.
 * b) you can release "headless" (e.g. with a build job) via the nexus-staging-maven-plugin (see https://github.com/sonatype/nexus-maven-plugins/tree/main/staging/maven-plugin#release, see also the rc-* CLI commands)
+* c) with the Gradle Nexus Publish Plugin: https://github.com/gradle-nexus/publish-plugin/
 
 See also: https://central.sonatype.org/publish/release/#locate-and-examine-your-staging-repository 
