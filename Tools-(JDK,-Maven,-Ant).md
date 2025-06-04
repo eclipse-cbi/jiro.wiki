@@ -33,10 +33,10 @@ Note that Oracle does not provide security updates for long-term support (LTS) r
 
 openjdk-latest always points to the latest GA release.
 
-* openjdk-latest `/opt/tools/java/openjdk/latest` = **24**
-* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-25/latest` = **25-ea+14**
-* openjdk-jdk25-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-25/latest` = **25-ea+14**
-* openjdk-jdk24-latest `/opt/tools/java/openjdk/jdk-24/latest` = **24**
+* openjdk-latest `/opt/tools/java/openjdk/latest` = **24.0.1**
+* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-25/latest` = **25-ea+25**
+* openjdk-jdk25-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-25/latest` = **25-ea+25**
+* openjdk-jdk24-latest `/opt/tools/java/openjdk/jdk-24/latest` = **24.0.1**
 * openjdk-jdk23-latest `/opt/tools/java/openjdk/jdk-23/latest` = **23.0.2**
 * openjdk-jdk22-latest `/opt/tools/java/openjdk/jdk-22/latest` = **22.0.2+9**
 * openjdk-jdk21-latest `/opt/tools/java/openjdk/jdk-21/latest` = **21.0.2+13**
