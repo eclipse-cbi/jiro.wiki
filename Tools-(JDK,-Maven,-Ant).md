@@ -97,12 +97,11 @@ All Temurin binaries use the HotSpot JVM.
 * temurin-latest `/opt/tools/java/temurin/latest` = **23.0.2+7**
 * temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest` = **23.0.2+7**
 * temurin-jdk22-latest `/opt/tools/java/temurin/jdk-22/latest` = **22.0.2+9**
-* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.6+7**
+* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.7+6**
 * temurin-jdk20-latest `/opt/tools/java/temurin/jdk-20/latest` = **20.0.2+9**
-* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.14+7**
-* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.26+4**
-* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u442-b06**
-
+* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.15+6**
+* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.27+6**
+* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u452-b09**
 
 ## Oracle
 The binaries listed below come from the [Oracle Technology Network](https://www.oracle.com/technetwork/java/javase/downloads/index.html). Note that Oracle JDK from version 11 onward (and 8u211 onward) is licensed under the terms of the new [Oracle Technology Network (OTN) License Agreement for Oracle Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/javase-license.html) that **is substantially different from the licenses under which previous versions of the JDK were offered**. Oracle JDK 10 and earlier versions (and 8u202 and earlier versions) were released under the [Oracle Binary Code License (BCL) for Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/index.html). 
