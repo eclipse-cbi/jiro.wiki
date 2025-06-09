@@ -134,13 +134,15 @@ spec:
 }
 ```
 
-## How can artifacts be deployed to OSSRH / Maven Central?
+## How can artifacts be deployed to Central Portal / Maven Central?
 
-Deploying artifacts to OSSRH (OSS Repository Hosting provided by Sonatype) requires an account at OSSRH. It is also required to sign all artifacts with GPG. The Eclipse IT team will set this up for the project.<br/><br/>
+> [!IMPORTANT] As of June 30th, OSSRH is deprecated. New deployments will take place in the Central Portal. Please pay attention to the existing documentation here: https://central.sonatype.org/
+
+Deploying artifacts to Central Portal (OSS Repository Hosting provided by Sonatype) requires an account. It is also required to sign all artifacts with GPG. The Eclipse IT team will set this up for the project.<br/><br/>
 **Please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) for this first.**
 
 > [!NOTE]
->On our cluster-based infra (Jiro), a separate Maven settings file for deployment to OSSRH is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see [Custom container on Jiro](https://github.com/eclipse-cbi/jiro/wiki/Nexus--%5C--OSSRH-%5C-Maven-Central/_edit#custom-container-on-jiro-2)
+>On our cluster-based infra (Jiro), a separate Maven settings file for deployment to Central Portal is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, with `server_id: cental` which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see [Custom container on Jiro](https://github.com/eclipse-cbi/jiro/wiki/Nexus--%5C--OSSRH-%5C-Maven-Central/_edit#custom-container-on-jiro-2)
 
 ### Required steps for a freestyle job
 
@@ -370,12 +372,33 @@ To sign artifacts with Gradle, the following needs to be done:
 
 See also: https://docs.gradle.org/current/userguide/signing_plugin.html#sec:using_gpg_agent 
 
-## How can artifacts be released from OSSRH to Maven Central?
+## How can artifacts be released to Maven Central?
 
-There are different ways of "releasing" from OSSRH to Maven Central.
+* Maven: you can release "headless" (e.g. with a build job) via the `central-publishing-maven-plugin` (see https://central.sonatype.org/publish/publish-portal-maven/#automatic-publishing)
+* Gradle: with the Gradle Nexus Publish Plugin: https://github.com/gradle-nexus/publish-plugin/
 
-* a) you can create an OSSRH account (https://issues.sonatype.org/secure/Signup!default.jspa) and ask for permissions for your user on the JIRA issue that was created when your project requested access to OSSRH. With the given permissions you can access the Nexus UI at oss.sonatype.org and release via the UI.
-* b) you can release "headless" (e.g. with a build job) via the nexus-staging-maven-plugin (see https://github.com/sonatype/nexus-maven-plugins/tree/main/staging/maven-plugin#release, see also the rc-* CLI commands)
-* c) with the Gradle Nexus Publish Plugin: https://github.com/gradle-nexus/publish-plugin/
+### Example for a Maven project
 
-See also: https://central.sonatype.org/publish/release/#locate-and-examine-your-staging-repository 
+Update pom.xml
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <version>0.7.0</version>
+          <extensions>true</extensions>
+          <configuration>
+             <publishingServerId>central</publishingServerId>
+             <autoPublish>true</autoPublish>
+             <waitUntil>published</waitUntil>
+             <centralSnapshotsUrl>https://central.sonatype.com/repository/maven-snapshots/</centralSnapshotsUrl>
+          </configuration>
+        </plugin>
+    <plugins>
+</build>
+```
+
+
+
