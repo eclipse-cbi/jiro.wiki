@@ -142,7 +142,7 @@ Deploying artifacts to Central Portal (OSS Repository Hosting provided by Sonaty
 **Please [open a HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new) for this first.**
 
 > [!NOTE]
->On our cluster-based infra (Jiro), a separate Maven settings file for deployment to Central Portal is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, with `server_id: cental` which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see [Custom container on Jiro](https://github.com/eclipse-cbi/jiro/wiki/Nexus--%5C--OSSRH-%5C-Maven-Central/_edit#custom-container-on-jiro-2)
+>On our cluster-based infra (Jiro), a separate Maven settings file for deployment to Central Portal is not necessary. All information is contained in the default Maven settings file located at `/home/jenkins/.m2/settings.xml`, with `server_id: central` which does not need to be specified explicitly in your job configuration.<br> If you are using a custom container, please see [Custom container on Jiro](https://github.com/eclipse-cbi/jiro/wiki/Nexus--%5C--OSSRH-%5C-Maven-Central/_edit#custom-container-on-jiro-2)
 
 ### Required steps for a freestyle job
 
