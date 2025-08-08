@@ -346,9 +346,10 @@ spec:
 
 | Error message | Solution |
 |---------------|----------|
-| `gpg: signing failed: Not a tty` | GPG version > 2.1 is used and `--pinentry-mode loopback` needs to be **added** to the maven-gpg-plugin config in the pom.xml (see above). |
+| `gpg: signing failed: Not a tty` or `gpg: signing failed: Inappropriate ioctl for device` | GPG version > 2.1 is used and `--pinentry-mode loopback` needs to be **added** to the maven-gpg-plugin config in the pom.xml (see above). |
 | `gpg: invalid option "--pinentry-mode"` | GPG version < 2.1 is used and `--pinentry-mode loopback` needs to be **removed** from the maven-gpg-plugin config in the pom.xml |
 | `gpg: no default secret key: No secret key` or <br/> `gpg: signing failed: No secret key` | GPG keyring needs to be imported (see above) |
+
 
 ### Signing with Gradle
 
