@@ -133,13 +133,13 @@ The binaries listed below come from https://developer.ibm.com/languages/java/sem
 * semeru-latest `/opt/tools/java/semeru/latest` = **23.0.2+7**
 * semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest` = **23.0.2+7**
 * semeru-jdk22-latest `/opt/tools/java/semeru/jdk-22/latest` = **22.0.2+9**
-* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.7+6**
+* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.8+9**
 * semeru-jdk20-latest `/opt/tools/java/semeru/jdk-20/latest` = **20.0.2+9**
 * semeru-jdk19-latest `/opt/tools/java/semeru/jdk-19/latest` = **19.0.2+7**
 * semeru-jdk18-latest `/opt/tools/java/semeru/jdk-18/latest` = **18.0.2+9**
-* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.15+6**
-* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.27+6**
-* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8u452-b09**
+* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.16+8**
+* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.28+6**
+* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8u462-b08**
 
 # Ant
 
