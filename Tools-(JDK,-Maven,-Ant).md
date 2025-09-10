@@ -2,7 +2,8 @@ Tools (and locations on the default JNLP agent container)
 
 # Apache Maven
 
-* apache-maven-latest `/opt/tools/apache-maven/latest` = **3.9.9**
+* apache-maven-latest `/opt/tools/apache-maven/latest` = **3.9.11**
+* apache-maven-3.9.11 `/opt/tools/apache-maven/3.9.11`
 * apache-maven-3.9.6 `/opt/tools/apache-maven/3.9.9`
 * apache-maven-3.9.6 `/opt/tools/apache-maven/3.9.6`
 * apache-maven-3.9.5 `/opt/tools/apache-maven/3.9.5`
