@@ -94,14 +94,15 @@ The binaries listed below replace the traditional HotSpot implementation of the 
 The binaries listed below come from https://adoptium.net/. These OpenJDK binaries are built from a fully open-source set of [build scripts](https://github.com/adoptium) and infrastructure.
 All Temurin binaries use the HotSpot JVM.
 
-* temurin-latest `/opt/tools/java/temurin/latest` = **23.0.2+7**
+* temurin-latest `/opt/tools/java/temurin/latest` = **24.0.2+12**
+* temurin-jdk24-latest `/opt/tools/java/temurin/jdk-24/latest` = **24.0.2+12**
 * temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest` = **23.0.2+7**
 * temurin-jdk22-latest `/opt/tools/java/temurin/jdk-22/latest` = **22.0.2+9**
-* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.7+6**
+* temurin-jdk21-latest `/opt/tools/java/temurin/jdk-21/latest` = **21.0.8+9**
 * temurin-jdk20-latest `/opt/tools/java/temurin/jdk-20/latest` = **20.0.2+9**
-* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.15+6**
-* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.27+6**
-* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u452-b09**
+* temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.16+8**
+* temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.28+6**
+* temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u462-b08**
 
 ## Oracle
 The binaries listed below come from the [Oracle Technology Network](https://www.oracle.com/technetwork/java/javase/downloads/index.html). Note that Oracle JDK from version 11 onward (and 8u211 onward) is licensed under the terms of the new [Oracle Technology Network (OTN) License Agreement for Oracle Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/javase-license.html) that **is substantially different from the licenses under which previous versions of the JDK were offered**. Oracle JDK 10 and earlier versions (and 8u202 and earlier versions) were released under the [Oracle Binary Code License (BCL) for Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/index.html). 
