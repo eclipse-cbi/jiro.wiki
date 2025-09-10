@@ -131,7 +131,8 @@ The binaries listed below come from [IBM SDK, Java Technology Edition](https://d
 
 The binaries listed below come from https://developer.ibm.com/languages/java/semeru-runtimes/downloads.
 
-* semeru-latest `/opt/tools/java/semeru/latest` = **23.0.2+7**
+* semeru-latest `/opt/tools/java/semeru/latest` = **24.0.2+12**
+* semeru-jdk24-latest `/opt/tools/java/semeru/jdk-24/latest` = **24.0.2+12**
 * semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest` = **23.0.2+7**
 * semeru-jdk22-latest `/opt/tools/java/semeru/jdk-22/latest` = **22.0.2+9**
 * semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.8+9**
