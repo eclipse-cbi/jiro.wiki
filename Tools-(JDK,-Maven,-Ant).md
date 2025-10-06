@@ -34,22 +34,16 @@ Note that Oracle does not provide security updates for long-term support (LTS) r
 
 openjdk-latest always points to the latest GA release.
 
-* openjdk-latest `/opt/tools/java/openjdk/latest` = **24.0.1**
-* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-25/latest` = **25-ea+30**
-* openjdk-jdk25-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-25/latest` = **25-ea+30**
-* openjdk-jdk24-latest `/opt/tools/java/openjdk/jdk-24/latest` = **24.0.1**
-* openjdk-jdk23-latest `/opt/tools/java/openjdk/jdk-23/latest` = **23.0.2**
+* openjdk-latest `/opt/tools/java/openjdk/latest` = **25**
+* openjdk-jdk25-latest `/opt/tools/java/openjdk/jdk-25/latest` = **25**
+* openjdk-jdk24-latest `/opt/tools/java/openjdk/jdk-24/latest` = **24.0.2+12**
+* openjdk-jdk23-latest `/opt/tools/java/openjdk/jdk-23/latest` = **23.0.2+7**
 * openjdk-jdk22-latest `/opt/tools/java/openjdk/jdk-22/latest` = **22.0.2+9**
 * openjdk-jdk21-latest `/opt/tools/java/openjdk/jdk-21/latest` = **21.0.2+13**
 * openjdk-jdk20-latest `/opt/tools/java/openjdk/jdk-20/latest` = **20.0.2+9**
 * openjdk-jdk19-latest `/opt/tools/java/openjdk/jdk-19/latest` = **19.0.1+10**
 * openjdk-jdk18-latest `/opt/tools/java/openjdk/jdk-18/latest` = **18.0.2+9**
 * openjdk-jdk17-latest `/opt/tools/java/openjdk/jdk-17/latest` = **17.0.2+8**
-* openjdk-jdk16-latest `/opt/tools/java/openjdk/jdk-16/latest` = **16.0.2**
-* openjdk-jdk15-latest `/opt/tools/java/openjdk/jdk-15/latest` = **15.0.2+7**
-* openjdk-jdk14-latest `/opt/tools/java/openjdk/jdk-14/latest` = **14.0.2+12**
-* openjdk-jdk13-latest `/opt/tools/java/openjdk/jdk-13/latest` = **13.0.2+8**
-* openjdk-jdk12-latest `/opt/tools/java/openjdk/jdk-12/latest` = **12.0.2+10**
 * openjdk-jdk11-latest `/opt/tools/java/openjdk/jdk-11/latest` = **11.0.2+9**
 * openjdk-jdk10-latest `/opt/tools/java/openjdk/jdk-10/latest` = **10.0.2+13**
 * openjdk-jdk9-latest `/opt/tools/java/openjdk/jdk-9/latest` = **9.0.4+11**
@@ -95,7 +89,8 @@ The binaries listed below replace the traditional HotSpot implementation of the 
 The binaries listed below come from https://adoptium.net/. These OpenJDK binaries are built from a fully open-source set of [build scripts](https://github.com/adoptium) and infrastructure.
 All Temurin binaries use the HotSpot JVM.
 
-* temurin-latest `/opt/tools/java/temurin/latest` = **24.0.2+12**
+* temurin-latest `/opt/tools/java/temurin/latest` = **25+36**
+* temurin-jdk25-latest `/opt/tools/java/temurin/jdk-25/latest` = **25+36**
 * temurin-jdk24-latest `/opt/tools/java/temurin/jdk-24/latest` = **24.0.2+12**
 * temurin-jdk23-latest `/opt/tools/java/temurin/jdk-23/latest` = **23.0.2+7**
 * temurin-jdk22-latest `/opt/tools/java/temurin/jdk-22/latest` = **22.0.2+9**
@@ -104,6 +99,7 @@ All Temurin binaries use the HotSpot JVM.
 * temurin-jdk17-latest `/opt/tools/java/temurin/jdk-17/latest` = **17.0.16+8**
 * temurin-jdk11-latest `/opt/tools/java/temurin/jdk-11/latest` = **11.0.28+6**
 * temurin-jdk8-latest `/opt/tools/java/temurin/jdk-8/latest` = **8u462-b08**
+
 
 ## Oracle
 The binaries listed below come from the [Oracle Technology Network](https://www.oracle.com/technetwork/java/javase/downloads/index.html). Note that Oracle JDK from version 11 onward (and 8u211 onward) is licensed under the terms of the new [Oracle Technology Network (OTN) License Agreement for Oracle Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/javase-license.html) that **is substantially different from the licenses under which previous versions of the JDK were offered**. Oracle JDK 10 and earlier versions (and 8u202 and earlier versions) were released under the [Oracle Binary Code License (BCL) for Java SE](https://www.oracle.com/technetwork/java/javase/terms/license/index.html). 
