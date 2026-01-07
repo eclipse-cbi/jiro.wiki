@@ -553,7 +553,7 @@ withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONARCLOUD
 
 In general, we want to avoid handing out admin rights. In the spirit of "configuration as code", project members can submit pull requests to our [Jiro GitHub repo](https://github.com/eclipse-cbi/jiro) and change the configuration of their CI instance. E.g. adding plugins, etc. This allows better tracking of configuration changes and rollback in case of issues.
 
-We understand that some projects heavily rely on their admin permissions. We will make sure to find an amicable solution in those cases.
+More information about permissions can be found here: https://github.com/eclipse-cbi/jiro/wiki/Access-permissions
 
 ## How can a new plugin be added to a Jiro JIPP?
 
