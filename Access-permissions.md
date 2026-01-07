@@ -8,4 +8,6 @@ By default, anonymous users have `Overall/Read` access to all public Jenkins ins
 
 Jenkins Authentication and permissions are based on LDAP groups. If you are a committer on a project, you will be added to the project's LDAP group (e.g. `technology.cbi`).
 
-Permissions can also be set on a job level, for example to give a project contributor (temporary) permissions to configure or build a specific job. This should only be done with keeping the principle of least privilege in mind.
+Permissions can also be set on a job level. For example, to give a project contributor (temporary) permissions to configure or build a specific job. In general, this is not recommended. If it is still required, the principle of least privilege should be kept in mind.
+
+See also [Can projects get admin access on their jiro JIPP?](https://github.com/eclipse-cbi/jiro/wiki/FAQ/_edit#can-projects-get-admin-access-on-their-jiro-jipp)
