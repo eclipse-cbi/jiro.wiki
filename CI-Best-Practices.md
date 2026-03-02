@@ -11,7 +11,7 @@
 * Keep your build history at a reasonable length, do not keep more than 5 builds with artifacts
 * Clean out your old/deprecated build jobs regularly
 
-See also [[CI_best_practices]]
+See also [CI_best_practices](https://wiki.eclipse.org/CI_best_practices)
 
 # Jenkins Pipeline Best Practices
 
