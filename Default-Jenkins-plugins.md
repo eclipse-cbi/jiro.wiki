@@ -1,101 +1,56 @@
 The following plugins are installed on all Jenkins instances hosted at the Eclipse Foundation by default:
 
-* ace-editor
-* analysis-core
-* ant
-* antisamy-markup-formatter
-* apache-httpcomponents-client-4-api
-* authentication-tokens
-* bouncycastle-api
-* branch-api
-* build-timeout
-* cloudbees-folder
-* command-launcher
-* conditional-buildstep
-* config-file-provider
-* configuration-as-code
-* configuration-as-code-support
-* credentials
-* credentials-binding
-* display-url-api
-* docker-commons
-* docker-workflow
-* durable-task
-* email-ext
-* extended-read-permission
-* extra-columns
-* gerrit-trigger
-* ghprb
-* git
-* git-client
-* git-parameter
-* git-server
-* github
-* github-api
-* github-branch-source
-* greenballs
-* handlebars
-* jackson2-api
-* javadoc
-* jdk-tool
-* jobConfigHistory
-* jquery
-* jquery-detached
-* jsch
-* junit
-* kubernetes
-* kubernetes-credentials
-* ldap
-* lockable-resources
-* mailer
-* matrix-auth
-* matrix-project
-* maven-plugin
-* momentjs
-* parameterized-trigger
-* pipeline-build-step
-* pipeline-graph-analysis
-* pipeline-input-step
-* pipeline-maven
-* pipeline-milestone-step
-* pipeline-model-api
-* pipeline-model-declarative-agent
-* pipeline-model-definition
-* pipeline-model-extensions
-* pipeline-rest-api
-* pipeline-stage-step
-* pipeline-stage-tags-metadata
-* pipeline-stage-view
-* plain-credentials
-* promoted-builds
-* rebuild
-* resource-disposer
-* run-condition
-* scm-api
-* script-security
-* simple-theme-plugin
-* sonar
-* ssh-agent
-* ssh-credentials
-* ssh-slaves
-* structs
-* timestamper
-* token-macro
-* variant
-* warnings-ng
-* windows-slaves
-* workflow-aggregator
-* workflow-api
-* workflow-basic-steps
-* workflow-cps
-* workflow-cps-global-lib
-* workflow-durable-task-step
-* workflow-job
-* workflow-multibranch
-* workflow-scm-step
-* workflow-step-api
-* workflow-support
-* ws-cleanup
-* xvnc
+* [Ant](https://plugins.jenkins.io/ant/) (ant)
+* [OWASP Markup Formatter](https://plugins.jenkins.io/antisamy-markup-formatter/) (antisamy-markup-formatter)
+* [Authorize Project](https://plugins.jenkins.io/authorize-project/) (authorize-project)
+* [bouncycastle API](https://plugins.jenkins.io/bouncycastle-api/) (bouncycastle-api)
+* [Build Timeout](https://plugins.jenkins.io/build-timeout/) (build-timeout)
+* [Build Discarder](https://plugins.jenkins.io/build-discarder/) (build-discarder)
+* [CloudBees Disk Usage Simple](https://plugins.jenkins.io/cloudbees-disk-usage-simple/) (cloudbees-disk-usage-simple)
+* [Folders](https://plugins.jenkins.io/cloudbees-folder/) (cloudbees-folder)
+* [Command Agent Launcher](https://plugins.jenkins.io/command-launcher/) (command-launcher)
+* [Config File Provider](https://plugins.jenkins.io/config-file-provider/) (config-file-provider)
+* [Configuration as Code](https://plugins.jenkins.io/configuration-as-code/) (configuration-as-code)
+* [Credentials Binding](https://plugins.jenkins.io/credentials-binding/) (credentials-binding)
+* [Email Extension](https://plugins.jenkins.io/email-ext/) (email-ext)
+* [Extended Read Permission](https://plugins.jenkins.io/extended-read-permission/) (extended-read-permission)
+* [Extra Columns](https://plugins.jenkins.io/extra-columns/) (extra-columns)
+* [GitHub Pull Request Builder](https://plugins.jenkins.io/ghprb/) (ghprb)
+* [Git](https://plugins.jenkins.io/git/) (git)
+* [Git Parameter](https://plugins.jenkins.io/git-parameter/) (git-parameter)
+* [GitHub](https://plugins.jenkins.io/github/) (github)
+* [GitHub Branch Source](https://plugins.jenkins.io/github-branch-source/) (github-branch-source)
+* [GitLab](https://plugins.jenkins.io/gitlab-plugin/) (gitlab-plugin)
+* [GitLab Branch Source](https://plugins.jenkins.io/gitlab-branch-source/) (gitlab-branch-source)
+* [HashiCorp Vault](https://plugins.jenkins.io/hashicorp-vault-plugin/) (hashicorp-vault-plugin)
+* [Oracle Java SE Development Kit Installer](https://plugins.jenkins.io/jdk-tool/) (jdk-tool)
+* [Job Configuration History](https://plugins.jenkins.io/jobConfigHistory/) (jobConfigHistory)
+* [Kubernetes](https://plugins.jenkins.io/kubernetes/) (kubernetes)
+* [LDAP](https://plugins.jenkins.io/ldap/) (ldap)
+* [Mailer](https://plugins.jenkins.io/mailer/) (mailer)
+* [Matrix Authorization Strategy](https://plugins.jenkins.io/matrix-auth/) (matrix-auth)
+* [Maven Integration](https://plugins.jenkins.io/maven-plugin/) (maven-plugin)
+* [PAM Authentication](https://plugins.jenkins.io/pam-auth/) (pam-auth)
+* [Parameterized Trigger](https://plugins.jenkins.io/parameterized-trigger/) (parameterized-trigger)
+* [Pipeline Maven Integration](https://plugins.jenkins.io/pipeline-maven/) (pipeline-maven)
+* [Pipeline Graph View](https://plugins.jenkins.io/pipeline-graph-view/) (pipeline-graph-view)
+* [Pipeline Stage View](https://plugins.jenkins.io/pipeline-stage-view/) (pipeline-stage-view)
+* [Plugin Usage](https://plugins.jenkins.io/plugin-usage-plugin/) (plugin-usage-plugin)
+* [Prometheus metrics](https://plugins.jenkins.io/prometheus/) (prometheus)
+* [Promoted Builds](https://plugins.jenkins.io/promoted-builds/) (promoted-builds)
+* [Rebuilder](https://plugins.jenkins.io/rebuild/) (rebuild)
+* [Simple Theme](https://plugins.jenkins.io/simple-theme-plugin/) (simple-theme-plugin)
+* [SonarQube Scanner](https://plugins.jenkins.io/sonar/) (sonar)
+* [SSH Agent](https://plugins.jenkins.io/ssh-agent/) (ssh-agent)
+* [SSH Build Agents](https://plugins.jenkins.io/ssh-slaves/) (ssh-slaves)
+* [Timestamper](https://plugins.jenkins.io/timestamper/) (timestamper)
+* [Warnings](https://plugins.jenkins.io/warnings-ng/) (warnings-ng)
+* [Pipeline](https://plugins.jenkins.io/workflow-aggregator/) (workflow-aggregator)
+* [Workspace Cleanup](https://plugins.jenkins.io/ws-cleanup/) (ws-cleanup)
+* [Xvnc](https://plugins.jenkins.io/xvnc/) (xvnc)
+
+This list is defined in https://github.com/eclipse-cbi/jiro-masters/blob/master/plugins.json.
+
+The above listed plugins pull in several other plugins as dependencies. So the actual list of plugins is much longer.
 
 Additional Jenkins plugins can be added by filing a [HelpDesk issue](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/issues/new).
