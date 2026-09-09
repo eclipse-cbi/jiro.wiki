@@ -26,9 +26,6 @@ See also https://www.cloudbees.com/blog/top-10-best-practices-jenkins-pipeline-p
 ## Use Tycho 1.4+
 Tycho 1.4 calculates bundle timestamps from the git history much faster than the versions before (you may see improvements of some seconds per Maven aggregator module). Besides that, also all your other tools (Maven, Maven Plugin, JDK, ...) should be on the most recent level possible with the target environment restrictions of your project.
 
-## Disable unnecessary Gerrit triggers
-Check at least "draft" and "private" in the Gerrit trigger section for changes to be excluded from automatic builds.
-
 ## Avoid ** in Ant globs
 When archiving artifacts, scanning for test reports and so on, avoid using a double asterisk wildcard for "any directory". That can take a huge amount of time. In almost all cases we can easily specify the path with single wildcard, like `*/target/report/*.xml`
 
@@ -46,9 +43,6 @@ Tycho plugins are not marked thread-safe. Nevertheless, many projects use [paral
 On nodes that are re-used for multiple builds, do not delete the Jenkins workspace at the start/end of the build. Otherwise, you have to clone the repository again on the next build. It's faster to use `git reset -fdx` instead.
 
 **Important: This tip does not apply to dynamic agents on our clustered infrastructure, as agents are ephemeral and workspaces are eventually lost at the end of the builds. Deleting Jenkins workspaces at the end of the build is then a waste of time, as this will be done by the system anyway after the agent is shutdown.**
-
-## Disable secondary artifacts in Gerrit builds
-Your build may create documentation, online help, source features, sign artifacts and many other things in addition to compilation and test. Use Maven profiles to disable most of those additional build steps for Gerrit builds. Only build those on the master branch after merging the Gerrit change. Of course, there is a trade-off here between how often your master branch may break and how much time you can save in Gerrit builds.
 
 ## Eliminate slow tests
 From a green build, open the test results tab. Click the table header to sort by execution time. Starting from the top, look for rows with a little number of contained test methods. Optimize/delete these tests, they are eating too much time per test case.
