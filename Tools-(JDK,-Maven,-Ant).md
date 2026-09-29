@@ -34,12 +34,12 @@ Note that Oracle does not provide security updates for long-term support (LTS) r
 
 openjdk-latest always points to the latest GA release.
 
-* openjdk-latest `/opt/tools/java/openjdk/latest` = **25**
-* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-28/latest` = **28-ea+10**
-* openjdk-jdk27-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-27/latest` = **28-ea+10**
-* openjdk-jdk27-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-27/latest` = **27-ea+15**
-* openjdk-jdk26-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-26/latest` = **26-ea+34**
-* openjdk-jdk25-latest `/opt/tools/java/openjdk/jdk-25/latest` = **25**
+* openjdk-latest `/opt/tools/java/openjdk/latest` = **27**
+* openjdk-ea-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-28/latest` = **28-ea+17**
+* openjdk-jdk28-latest (**Early Access**) `/opt/tools/java/openjdk/jdk-28/latest` = **28-ea+17**
+* openjdk-jdk27-latest `/opt/tools/java/openjdk/jdk-27/latest` = **27**
+* openjdk-jdk26-latest `/opt/tools/java/openjdk/jdk-26/latest` = **26.0.2.1**
+* openjdk-jdk25-latest `/opt/tools/java/openjdk/jdk-25/latest` = **25.0.2+10**
 * openjdk-jdk24-latest `/opt/tools/java/openjdk/jdk-24/latest` = **24.0.2+12**
 * openjdk-jdk23-latest `/opt/tools/java/openjdk/jdk-23/latest` = **23.0.2+7**
 * openjdk-jdk22-latest `/opt/tools/java/openjdk/jdk-22/latest` = **22.0.2+9**
