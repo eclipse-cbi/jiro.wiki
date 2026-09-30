@@ -2,27 +2,25 @@ Tools (and locations on the default JNLP agent container)
 
 # Apache Maven
 
-* apache-maven-latest `/opt/tools/apache-maven/latest` = **3.9.11**
+* apache-maven-latest `/opt/tools/apache-maven/latest` = **3.9.16**
+* apache-maven-4-latest `/opt/tools/apache-maven/4-latest` = **4.0.0-rc-6**
+* apache-maven-3-latest `/opt/tools/apache-maven/3-latest` = **3.9.16**
+* apache-maven-3.9.16 `/opt/tools/apache-maven/3.9.16`
+* apache-maven-3.9.12 `/opt/tools/apache-maven/3.9.12`
 * apache-maven-3.9.11 `/opt/tools/apache-maven/3.9.11`
-* apache-maven-3.9.6 `/opt/tools/apache-maven/3.9.9`
+* apache-maven-3.9.9 `/opt/tools/apache-maven/3.9.9`
 * apache-maven-3.9.6 `/opt/tools/apache-maven/3.9.6`
 * apache-maven-3.9.5 `/opt/tools/apache-maven/3.9.5`
 * apache-maven-3.9.3 `/opt/tools/apache-maven/3.9.3`
 * apache-maven-3.9.2 `/opt/tools/apache-maven/3.9.2`
 * apache-maven-3.9.1 `/opt/tools/apache-maven/3.9.1`
 * apache-maven-3.9.0 `/opt/tools/apache-maven/3.9.0`
-* apache-maven-3.8.6 `/opt/tools/apache-maven/3.8.6`
-* apache-maven-3.8.5 `/opt/tools/apache-maven/3.8.5`
-* apache-maven-3.8.4 `/opt/tools/apache-maven/3.8.4`
-* apache-maven-3.8.3 `/opt/tools/apache-maven/3.8.3`
-* apache-maven-3.8.3 `/opt/tools/apache-maven/3.8.3`
-* apache-maven-3.8.2 `/opt/tools/apache-maven/3.8.2`
-* apache-maven-3.8.1 `/opt/tools/apache-maven/3.8.1`
-* apache-maven-3.6.3 `/opt/tools/apache-maven/3.6.3`
-* apache-maven-3.6.0 `/opt/tools/apache-maven/3.6.0`
-* apache-maven-3.5.4 `/opt/tools/apache-maven/3.5.4`
-* apache-maven-3.3.9 `/opt/tools/apache-maven/3.3.9`
-* apache-maven-3.2.5 `/opt/tools/apache-maven/3.2.5`
+
+
+> [!IMPORTANT]
+> Maven versions 3.8.x and before have reached their end of life and are no longer supported. <br/>
+> Those versions have been removed on September 14, 2026.
+> See also [HelpDesk issue #7709](https://gitlab.eclipse.org/eclipsefdn/helpdesk/-/work_items/7709).
 
 # JDK
 
