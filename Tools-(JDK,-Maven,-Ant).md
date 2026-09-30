@@ -148,4 +148,4 @@ The binaries listed below come from https://developer.ibm.com/languages/java/sem
 
 # Ant
 
-* apache-ant-latest (1.10.5, automatically installed from Apache server)
+* apache-ant-latest (1.10.18, automatically installed from Apache server)
