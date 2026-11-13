@@ -131,20 +131,20 @@ The binaries listed below come from [IBM SDK, Java Technology Edition](https://d
 
 The binaries listed below come from https://developer.ibm.com/languages/java/semeru-runtimes/downloads.
 
-* semeru-latest `/opt/tools/java/semeru/latest` = **27.0.0.0**
-* semeru-jdk27-latest `/opt/tools/java/semeru/jdk-27/latest` = **27.0.0.0**
+* semeru-latest `/opt/tools/java/semeru/latest` = **27.0.1.0**
+* semeru-jdk27-latest `/opt/tools/java/semeru/jdk-27/latest` = **27.0.1.0**
 * semeru-jdk26-latest `/opt/tools/java/semeru/jdk-26/latest` = **26.0.2.10**
-* semeru-jdk25-latest `/opt/tools/java/semeru/jdk-25/latest` = **25.0.4.15**
+* semeru-jdk25-latest `/opt/tools/java/semeru/jdk-25/latest` = **25.0.5.0**
 * semeru-jdk24-latest `/opt/tools/java/semeru/jdk-24/latest` = **24.0.2+12**
 * semeru-jdk23-latest `/opt/tools/java/semeru/jdk-23/latest` = **23.0.2+7**
 * semeru-jdk22-latest `/opt/tools/java/semeru/jdk-22/latest` = **22.0.2+9**
-* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.12.15**
+* semeru-jdk21-latest `/opt/tools/java/semeru/jdk-21/latest` = **21.0.13.0**
 * semeru-jdk20-latest `/opt/tools/java/semeru/jdk-20/latest` = **20.0.2+9**
 * semeru-jdk19-latest `/opt/tools/java/semeru/jdk-19/latest` = **19.0.2+7**
 * semeru-jdk18-latest `/opt/tools/java/semeru/jdk-18/latest` = **18.0.2+9**
-* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.20.15**
-* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.32.15**
-* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8.0.504.5**
+* semeru-jdk17-latest `/opt/tools/java/semeru/jdk-17/latest` = **17.0.21.0**
+* semeru-jdk11-latest `/opt/tools/java/semeru/jdk-11/latest` = **11.0.33.0**
+* semeru-jdk8-latest `/opt/tools/java/semeru/jdk-8/latest` = **8.0.512.0**
 
 # Ant
 
